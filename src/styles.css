@@ -117,6 +117,23 @@ button {
   backdrop-filter: blur(3px);
 }
 
+.intro-zoom-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(24, 34, 46, 0.88);
+  border: 1.5px solid #f3c978;
+  color: #fffaf0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.intro-zoom-btn:hover {
+  background: var(--indus-teal);
+}
+
 .intro-hero-overlay {
   position: absolute;
   left: 0;
@@ -898,8 +915,10 @@ button {
 .dialogue-photo-img {
   display: block;
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+  background: #231711;
 }
 
 .modern-reaction {
@@ -1037,7 +1056,8 @@ button {
 }
 
 .hotspot-gallery-single .gallery-img {
-  height: 270px;
+  height: auto;
+  max-height: 360px;
 }
 
 .gallery-figure {
@@ -1056,35 +1076,38 @@ button {
   width: 100%;
   padding: 0;
   border: none;
-  background: #2b1d15;
+  background: #231711;
   overflow: hidden;
 }
 
 .gallery-img {
   display: block;
   width: 100%;
-  height: 185px;
-  object-fit: cover;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
   transition: transform 0.2s ease;
 }
 
 .gallery-img-compact {
-  height: 138px;
+  height: auto;
+  max-height: 185px;
 }
 
 .gallery-img-btn:hover .gallery-img {
-  transform: scale(1.03);
+  transform: scale(1.02);
 }
 
 .gallery-zoom-pill {
   position: absolute;
   right: 8px;
   bottom: 8px;
-  background: rgba(24, 34, 46, 0.86);
+  background: rgba(24, 34, 46, 0.88);
+  border: 1px solid rgba(243, 201, 120, 0.7);
   color: #faf5eb;
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
 }
 
@@ -1095,57 +1118,152 @@ button {
   color: #4f3a2b;
 }
 
-.journal-thumb {
-  width: 100%;
-  height: 130px;
-  object-fit: cover;
+.journal-thumb-btn {
   border-radius: 8px;
   border: 1.5px solid #d4b892;
+}
+
+.journal-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 170px;
+  object-fit: contain;
+  background: #231711;
 }
 
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 10, 7, 0.85);
+  background: rgba(12, 8, 5, 0.88);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  z-index: 60;
+  padding: 16px;
+  z-index: 80;
 }
 
 .lightbox-card {
   position: relative;
-  max-width: 920px;
+  max-width: 1080px;
   width: 100%;
-  background: #1f1611;
+  max-height: 94vh;
+  background: #1b130e;
   border: 2.5px solid var(--ochre);
   border-radius: 16px;
-  padding: 14px;
+  padding: 12px 14px 14px;
   box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.lightbox-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
+.lightbox-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lightbox-zoom-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lightbox-tool-btn {
+  background: #2f2219;
+  border: 1.5px solid #7d5b3e;
+  color: #f6e8cf;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.lightbox-tool-btn:hover:not(:disabled) {
+  border-color: #f3c978;
+  background: #3f2d20;
+}
+
+.lightbox-tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lightbox-tool-active {
+  background: var(--indus-teal);
+  border-color: #8ee0ee;
+  color: #ffffff;
+}
+
+.lightbox-stage {
+  flex: 1;
+  min-height: 220px;
+  max-height: 74vh;
+  overflow: auto;
+  background: #110b08;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.lightbox-stage-zoomed {
+  display: block;
+  text-align: center;
 }
 
 .lightbox-img {
   display: block;
-  width: 100%;
-  max-height: 75vh;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+.lightbox-zoom-fit {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
   object-fit: contain;
-  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.lightbox-zoom-150 {
+  width: 150%;
+  max-width: none;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.lightbox-zoom-225 {
+  width: 225%;
+  max-width: none;
+  height: auto;
+  cursor: zoom-out;
+}
+
+.lightbox-zoom-300 {
+  width: 300%;
+  max-width: none;
+  height: auto;
+  cursor: zoom-out;
 }
 
 .lightbox-caption {
-  margin: 10px 4px 2px;
+  margin: 0 4px;
   color: #f4e6ce;
   font-size: 0.9rem;
   line-height: 1.45;
   text-align: center;
+}
+
+.lightbox-tip {
+  color: #b7d8e0;
+  font-size: 0.8rem;
 }
 
 @media (max-width: 640px) {
@@ -1455,8 +1573,10 @@ button {
 
 .district-card-thumb {
   width: 100%;
-  height: 98px;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #231711;
   border-radius: 8px;
   border: 1px solid #d5ba94;
 }
@@ -1484,8 +1604,10 @@ button {
 .scene-hero-img {
   display: block;
   width: 100%;
-  max-height: 440px;
-  object-fit: cover;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  background: #231711;
 }
 
 .scene-hero-caption {

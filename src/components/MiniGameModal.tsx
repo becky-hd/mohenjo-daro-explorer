@@ -5,6 +5,8 @@ import {
   INDUS_WEIGHT_DENOMINATIONS,
   WEIGHT_ORDERS,
 } from '../data/challenges';
+import { ArtifactPhoto } from '../types';
+import { PhotoLightbox, ZoomableFigure } from './PhotoLightbox';
 
 interface MiniGameModalProps {
   game: 'weights' | 'drainage' | 'farming';
@@ -36,6 +38,7 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
   const [farmIndex, setFarmIndex] = useState(0);
   const [farmOutcome, setFarmOutcome] = useState<{ ok: boolean; text: string } | null>(null);
   const [farmWon, setFarmWon] = useState(alreadyCompleted && game === 'farming');
+  const [expandedPhoto, setExpandedPhoto] = useState<ArtifactPhoto | null>(null);
 
   if (game === 'weights') {
     const currentOrder = WEIGHT_ORDERS[orderIndex];
@@ -90,26 +93,24 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
 
           <div className="minigame-body">
             <div className="minigame-photo-strip">
-              <figure className="gallery-figure">
-                <img
-                  src="/images/indus-chert-weights.jpg"
-                  alt="Seven graduated cubical banded chert stone weights from Mohenjo-daro"
-                  className="gallery-img gallery-img-compact"
-                />
-                <figcaption className="gallery-caption">
-                  Standardized Indus cubical chert weights (binary ratios 1–64)
-                </figcaption>
-              </figure>
-              <figure className="gallery-figure">
-                <img
-                  src="/images/indus-balance-scale.jpg"
-                  alt="Ancient Harappan merchant weighing red carnelian beads against cubical chert stone weights"
-                  className="gallery-img gallery-img-compact"
-                />
-                <figcaption className="gallery-caption">
-                  Balancing carnelian beads against chert cubes on a Harappan scale
-                </figcaption>
-              </figure>
+              <ZoomableFigure
+                photo={{
+                  src: '/images/indus-chert-weights.jpg',
+                  alt: 'Seven graduated cubical banded chert stone weights from Mohenjo-daro',
+                  caption: 'Standardized Indus cubical chert weights (binary ratios 1–64)',
+                }}
+                imgClassName="gallery-img gallery-img-compact"
+                onZoom={setExpandedPhoto}
+              />
+              <ZoomableFigure
+                photo={{
+                  src: '/images/indus-balance-scale.jpg',
+                  alt: 'Ancient Harappan merchant weighing red carnelian beads against cubical chert stone weights',
+                  caption: 'Balancing carnelian beads against chert cubes on a Harappan scale',
+                }}
+                imgClassName="gallery-img gallery-img-compact"
+                onZoom={setExpandedPhoto}
+              />
             </div>
 
             <p className="minigame-intro">
@@ -191,6 +192,9 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
             )}
           </div>
         </div>
+        {expandedPhoto && (
+          <PhotoLightbox photo={expandedPhoto} onClose={() => setExpandedPhoto(null)} />
+        )}
       </div>
     );
   }
@@ -230,26 +234,24 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
 
           <div className="minigame-body">
             <div className="minigame-photo-strip">
-              <figure className="gallery-figure">
-                <img
-                  src="/images/indus-farmlands-scene.jpg"
-                  alt="Terraced wheat, barley, millet, and cotton fields south of Mohenjo-daro"
-                  className="gallery-img gallery-img-compact"
-                />
-                <figcaption className="gallery-caption">
-                  Balancing urban cereal harvests with diverse multi-season crops
-                </figcaption>
-              </figure>
-              <figure className="gallery-figure">
-                <img
-                  src="/images/indus-crops-baskets.jpg"
-                  alt="Ancient Indus crops including wheat, barley, millets, rice, chickpeas, cotton, dates, and melons"
-                  className="gallery-img gallery-img-compact"
-                />
-                <figcaption className="gallery-caption">
-                  Three-season Indus crops: Rabi, Kharif &amp; Zaid (Bates &amp; Choi 2023)
-                </figcaption>
-              </figure>
+              <ZoomableFigure
+                photo={{
+                  src: '/images/indus-farmlands-scene.jpg',
+                  alt: 'Terraced wheat, barley, millet, and cotton fields south of Mohenjo-daro',
+                  caption: 'Balancing urban cereal harvests with diverse multi-season crops',
+                }}
+                imgClassName="gallery-img gallery-img-compact"
+                onZoom={setExpandedPhoto}
+              />
+              <ZoomableFigure
+                photo={{
+                  src: '/images/indus-crops-baskets.jpg',
+                  alt: 'Ancient Indus crops including wheat, barley, millets, rice, chickpeas, cotton, dates, and melons',
+                  caption: 'Three-season Indus crops: Rabi, Kharif & Zaid (Bates & Choi 2023)',
+                }}
+                imgClassName="gallery-img gallery-img-compact"
+                onZoom={setExpandedPhoto}
+              />
             </div>
 
             {farmWon ? (
@@ -300,6 +302,9 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
             )}
           </div>
         </div>
+        {expandedPhoto && (
+          <PhotoLightbox photo={expandedPhoto} onClose={() => setExpandedPhoto(null)} />
+        )}
       </div>
     );
   }
@@ -352,26 +357,24 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
 
         <div className="minigame-body">
           <div className="minigame-photo-strip">
-            <figure className="gallery-figure">
-              <img
-                src="/images/hr-indoor-bath-drain.jpg"
-                alt="Ancient Mohenjo-daro indoor paved baked-brick bathing platform draining through a wall chute"
-                className="gallery-img gallery-img-compact"
-              />
-              <figcaption className="gallery-caption">
-                Indoor sloped baked-brick bathing platform &amp; terracotta wall chute
-              </figcaption>
-            </figure>
-            <figure className="gallery-figure">
-              <img
-                src="/images/hr-courtyard-drains.jpg"
-                alt="Area HR residential lane with cylindrical brick well and covered baked-brick street drain"
-                className="gallery-img gallery-img-compact"
-              />
-              <figcaption className="gallery-caption">
-                Neighborhood brick well &amp; covered street drain in Area HR
-              </figcaption>
-            </figure>
+            <ZoomableFigure
+              photo={{
+                src: '/images/hr-indoor-bath-drain.jpg',
+                alt: 'Ancient Mohenjo-daro indoor paved baked-brick bathing platform draining through a wall chute',
+                caption: 'Indoor sloped baked-brick bathing platform & terracotta wall chute',
+              }}
+              imgClassName="gallery-img gallery-img-compact"
+              onZoom={setExpandedPhoto}
+            />
+            <ZoomableFigure
+              photo={{
+                src: '/images/hr-courtyard-drains.jpg',
+                alt: 'Area HR residential lane with cylindrical brick well and covered baked-brick street drain',
+                caption: 'Neighborhood brick well & covered street drain in Area HR',
+              }}
+              imgClassName="gallery-img gallery-img-compact"
+              onZoom={setExpandedPhoto}
+            />
           </div>
 
           <p className="minigame-intro">
@@ -432,6 +435,10 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
           )}
         </div>
       </div>
+
+      {expandedPhoto && (
+        <PhotoLightbox photo={expandedPhoto} onClose={() => setExpandedPhoto(null)} />
+      )}
     </div>
   );
 };

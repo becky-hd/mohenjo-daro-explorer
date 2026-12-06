@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArtifactPhoto, Hotspot } from '../types';
+import { PhotoLightbox, ZoomableFigure } from './PhotoLightbox';
 
 interface HotspotModalProps {
   hotspot: Hotspot;
@@ -42,18 +43,11 @@ export const HotspotModal: React.FC<HotspotModalProps> = ({
               }
             >
               {hotspot.gallery.map((photo) => (
-                <figure key={photo.src} className="gallery-figure">
-                  <button
-                    type="button"
-                    className="gallery-img-btn"
-                    onClick={() => setExpandedPhoto(photo)}
-                    aria-label={`Zoom photo: ${photo.caption}`}
-                  >
-                    <img src={photo.src} alt={photo.alt} className="gallery-img" loading="eager" />
-                    <span className="gallery-zoom-pill">🔍 Zoom</span>
-                  </button>
-                  <figcaption className="gallery-caption">{photo.caption}</figcaption>
-                </figure>
+                <ZoomableFigure
+                  key={photo.src}
+                  photo={photo}
+                  onZoom={setExpandedPhoto}
+                />
               ))}
             </div>
           )}
@@ -87,26 +81,7 @@ export const HotspotModal: React.FC<HotspotModalProps> = ({
       </div>
 
       {expandedPhoto && (
-        <div
-          className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Expanded artifact photograph"
-          onClick={() => setExpandedPhoto(null)}
-        >
-          <div className="lightbox-card" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="icon-close-btn lightbox-close"
-              onClick={() => setExpandedPhoto(null)}
-              aria-label="Close enlarged photo"
-            >
-              ✕
-            </button>
-            <img src={expandedPhoto.src} alt={expandedPhoto.alt} className="lightbox-img" />
-            <p className="lightbox-caption">{expandedPhoto.caption}</p>
-          </div>
-        </div>
+        <PhotoLightbox photo={expandedPhoto} onClose={() => setExpandedPhoto(null)} />
       )}
     </div>
   );

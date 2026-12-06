@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ChatLogEntry, DialogueChoice, NpcCharacter } from '../types';
+import { ArtifactPhoto, ChatLogEntry, DialogueChoice, NpcCharacter } from '../types';
 import { NpcPortrait } from './NpcPortrait';
+import { PhotoLightbox, ZoomableFigure } from './PhotoLightbox';
 
 interface DialogueModalProps {
   npc: NpcCharacter;
@@ -22,6 +23,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
   onClose,
 }) => {
   const [customQuestion, setCustomQuestion] = useState('');
+  const [expandedPhoto, setExpandedPhoto] = useState<ArtifactPhoto | null>(null);
 
   const handleSelectChoice = (choice: DialogueChoice) => {
     onAskChoice(choice);
@@ -104,14 +106,12 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
                 <div className="bubble-speaker">{npc.name}</div>
                 <p>{entry.reply}</p>
                 {entry.artifactPhoto && (
-                  <figure className="dialogue-photo-figure">
-                    <img
-                      src={entry.artifactPhoto.src}
-                      alt={entry.artifactPhoto.alt}
-                      className="dialogue-photo-img"
-                    />
-                    <figcaption className="gallery-caption">{entry.artifactPhoto.caption}</figcaption>
-                  </figure>
+                  <ZoomableFigure
+                    photo={entry.artifactPhoto}
+                    figureClassName="dialogue-photo-figure"
+                    imgClassName="dialogue-photo-img"
+                    onZoom={setExpandedPhoto}
+                  />
                 )}
                 {entry.modernReaction && (
                   <div className="modern-reaction">
@@ -184,6 +184,10 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
           </form>
         </div>
       </div>
+
+      {expandedPhoto && (
+        <PhotoLightbox photo={expandedPhoto} onClose={() => setExpandedPhoto(null)} />
+      )}
     </div>
   );
 };

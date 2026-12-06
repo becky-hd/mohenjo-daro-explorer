@@ -10,7 +10,8 @@ import { ChronoMapModal } from './components/ChronoMapModal';
 import { CityMiniMap } from './components/CityMiniMap';
 import { FieldJournalModal } from './components/FieldJournalModal';
 import { EvidenceReportModal } from './components/EvidenceReportModal';
-import { ChatLogEntry, DialogueChoice, GameProgress, Hotspot, NpcCharacter, ZoneId } from './types';
+import { PhotoLightbox, ZoomableFigure } from './components/PhotoLightbox';
+import { ArtifactPhoto, ChatLogEntry, DialogueChoice, GameProgress, Hotspot, NpcCharacter, ZoneId } from './types';
 import {
   clearProgress,
   createInitialProgress,
@@ -79,6 +80,7 @@ export const App: React.FC = () => {
   });
 
   const [activeModal, setActiveModal] = useState<ActiveModal>({ type: 'none' });
+  const [lightboxPhoto, setLightboxPhoto] = useState<ArtifactPhoto | null>(null);
   const [nearby, setNearby] = useState<NearbyInteractable | null>(null);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [dpadVector, setDpadVector] = useState<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
@@ -327,6 +329,20 @@ export const App: React.FC = () => {
               />
               <div className="intro-hero-scrim" />
               <div className="intro-signal-badge">● CHRONO-LENS FEED · c. 2200 BCE</div>
+              <button
+                type="button"
+                className="intro-zoom-btn"
+                onClick={() =>
+                  setLightboxPhoto({
+                    src: activeMystery.src,
+                    alt: activeMystery.alt,
+                    caption: `${activeMystery.headline} — ${activeMystery.caption}`,
+                  })
+                }
+                aria-label={`View full image and zoom: ${activeMystery.headline}`}
+              >
+                🔍 Full Image
+              </button>
               <div className="intro-hero-overlay">
                 <span className="intro-mystery-tag">{activeMystery.tag}</span>
                 <h2 className="intro-mystery-headline">{activeMystery.headline}</h2>
@@ -411,6 +427,10 @@ export const App: React.FC = () => {
             </p>
           </div>
         </div>
+
+        {lightboxPhoto && (
+          <PhotoLightbox photo={lightboxPhoto} onClose={() => setLightboxPhoto(null)} />
+        )}
       </div>
     );
   }
@@ -723,16 +743,13 @@ export const App: React.FC = () => {
               </button>
             </div>
             <div className="scene-modal-body">
-              <figure className="scene-hero-figure">
-                <img
-                  src={activeModal.building.photo.src}
-                  alt={activeModal.building.photo.alt}
-                  className="scene-hero-img"
-                />
-                <figcaption className="scene-hero-caption">
-                  {activeModal.building.photo.caption}
-                </figcaption>
-              </figure>
+              <ZoomableFigure
+                photo={activeModal.building.photo}
+                figureClassName="scene-hero-figure"
+                imgClassName="scene-hero-img"
+                captionClassName="scene-hero-caption"
+                onZoom={setLightboxPhoto}
+              />
               <p className="hotspot-summary">{activeModal.building.summary}</p>
               <div className="building-highlights-box">
                 <div className="box-label">🏛️ Architectural Details</div>
@@ -789,16 +806,13 @@ export const App: React.FC = () => {
               </button>
             </div>
             <div className="scene-modal-body">
-              <figure className="scene-hero-figure">
-                <img
-                  src={currentZone.scenePhoto.src}
-                  alt={currentZone.scenePhoto.alt}
-                  className="scene-hero-img"
-                />
-                <figcaption className="scene-hero-caption">
-                  {currentZone.scenePhoto.caption}
-                </figcaption>
-              </figure>
+              <ZoomableFigure
+                photo={currentZone.scenePhoto}
+                figureClassName="scene-hero-figure"
+                imgClassName="scene-hero-img"
+                captionClassName="scene-hero-caption"
+                onZoom={setLightboxPhoto}
+              />
               <p className="scene-ambient-hint">💡 {currentZone.ambientHint}</p>
             </div>
             <div className="modal-actions">
@@ -834,6 +848,9 @@ export const App: React.FC = () => {
             </div>
           </div>
         </div>
+      )}
+      {lightboxPhoto && (
+        <PhotoLightbox photo={lightboxPhoto} onClose={() => setLightboxPhoto(null)} />
       )}
     </div>
   );

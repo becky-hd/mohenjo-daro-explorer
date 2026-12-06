@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { CITY_ZONES, HOTSPOTS } from '../data/worldData';
 import { NPCS } from '../data/npcs';
-import { ChatLogEntry, GameProgress, StudentNote } from '../types';
+import { ArtifactPhoto, ChatLogEntry, GameProgress, StudentNote } from '../types';
 import { downloadFieldJournalPdf } from '../utils/pdfExport';
 import { NpcPortrait } from './NpcPortrait';
+import { PhotoLightbox } from './PhotoLightbox';
 
 interface FieldJournalModalProps {
   progress: GameProgress;
@@ -51,6 +52,7 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
 
   const [tab, setTab] = useState<JournalTab>('notes');
   const [collapsedIds, setCollapsedIds] = useState<Record<string, boolean>>({});
+  const [expandedPhoto, setExpandedPhoto] = useState<ArtifactPhoto | null>(null);
   const [noteTopic, setNoteTopic] = useState<string>(NOTE_TOPICS[0]);
   const [noteText, setNoteText] = useState<string>('');
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
@@ -401,11 +403,19 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
                     <span className="category-pill">{hs.category}</span>
                     <h3>{found ? hs.title : `Undiscovered Clue (${hs.shortLabel})`}</h3>
                     {found && hs.gallery && hs.gallery[0] && (
-                      <img
-                        src={hs.gallery[0].src}
-                        alt={hs.gallery[0].alt}
-                        className="journal-thumb"
-                      />
+                      <button
+                        type="button"
+                        className="gallery-img-btn journal-thumb-btn"
+                        onClick={() => setExpandedPhoto(hs.gallery![0])}
+                        aria-label={`View full image and zoom: ${hs.gallery[0].caption}`}
+                      >
+                        <img
+                          src={hs.gallery[0].src}
+                          alt={hs.gallery[0].alt}
+                          className="journal-thumb"
+                        />
+                        <span className="gallery-zoom-pill">🔍 View Full &amp; Zoom</span>
+                      </button>
                     )}
                     <p>
                       {found
@@ -475,6 +485,10 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
           )}
         </div>
       </div>
+
+      {expandedPhoto && (
+        <PhotoLightbox photo={expandedPhoto} onClose={() => setExpandedPhoto(null)} />
+      )}
     </div>
   );
 };
