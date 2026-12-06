@@ -1,5 +1,5 @@
-import React from 'react';
-import { Hotspot } from '../types';
+import React, { useState } from 'react';
+import { ArtifactPhoto, Hotspot } from '../types';
 
 interface HotspotModalProps {
   hotspot: Hotspot;
@@ -12,9 +12,11 @@ export const HotspotModal: React.FC<HotspotModalProps> = ({
   isFirstDiscovery,
   onClose,
 }) => {
+  const [expandedPhoto, setExpandedPhoto] = useState<ArtifactPhoto | null>(null);
+
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hotspot-modal-title">
-      <div className="modal-card hotspot-modal">
+      <div className={hotspot.gallery ? 'modal-card hotspot-modal hotspot-modal-wide' : 'modal-card hotspot-modal'}>
         <div className="modal-header hotspot-header">
           <div>
             <div className="hotspot-badges">
@@ -31,6 +33,25 @@ export const HotspotModal: React.FC<HotspotModalProps> = ({
         </div>
 
         <div className="hotspot-body">
+          {hotspot.gallery && hotspot.gallery.length > 0 && (
+            <div className="hotspot-gallery">
+              {hotspot.gallery.map((photo) => (
+                <figure key={photo.src} className="gallery-figure">
+                  <button
+                    type="button"
+                    className="gallery-img-btn"
+                    onClick={() => setExpandedPhoto(photo)}
+                    aria-label={`Zoom photo: ${photo.caption}`}
+                  >
+                    <img src={photo.src} alt={photo.alt} className="gallery-img" loading="eager" />
+                    <span className="gallery-zoom-pill">🔍 Zoom</span>
+                  </button>
+                  <figcaption className="gallery-caption">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
           <p className="hotspot-summary">{hotspot.summary}</p>
 
           <div className="modern-box">
@@ -58,6 +79,29 @@ export const HotspotModal: React.FC<HotspotModalProps> = ({
           </button>
         </div>
       </div>
+
+      {expandedPhoto && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded artifact photograph"
+          onClick={() => setExpandedPhoto(null)}
+        >
+          <div className="lightbox-card" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="icon-close-btn lightbox-close"
+              onClick={() => setExpandedPhoto(null)}
+              aria-label="Close enlarged photo"
+            >
+              ✕
+            </button>
+            <img src={expandedPhoto.src} alt={expandedPhoto.alt} className="lightbox-img" />
+            <p className="lightbox-caption">{expandedPhoto.caption}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

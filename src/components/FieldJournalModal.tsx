@@ -115,6 +115,13 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
                   <div key={hs.id} className={found ? 'journal-card' : 'journal-card journal-card-locked'}>
                     <span className="category-pill">{hs.category}</span>
                     <h3>{found ? hs.title : `Undiscovered Clue (${hs.shortLabel})`}</h3>
+                    {found && hs.gallery && hs.gallery[0] && (
+                      <img
+                        src={hs.gallery[0].src}
+                        alt={hs.gallery[0].alt}
+                        className="journal-thumb"
+                      />
+                    )}
                     <p>
                       {found
                         ? hs.summary

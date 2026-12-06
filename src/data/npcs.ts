@@ -135,6 +135,11 @@ export const NPCS: NpcCharacter[] = [
           'Over 400 Indus signs appear on seals, pottery, and the famous signboard at Dholavira, but because no bilingual Rosetta Stone has been found, the script remains undeciphered.',
         sourceCitation: 'Jansen (1993), p. 35 & Fig. 1; Green (2017), p. 208 & Fig. 8',
         unlocksConcept: 'Undeciphered Indus Script & Stamp Seals',
+        artifactPhoto: {
+          src: '/images/indus-elephant-seal.jpg',
+          alt: 'Carved steatite square stamp seal with an elephant beneath Indus script symbols',
+          caption: 'Steatite Elephant Stamp Seal with undeciphered Indus script (cf. Jansen 1993, Fig. 1).',
+        },
       },
     ],
     keywordAnswers: [
@@ -532,6 +537,11 @@ export const NPCS: NpcCharacter[] = [
         sourceCitation: 'Green (2017), p. 208',
         unlocksConcept: 'Standardized Chert Stone Weights',
         triggersMiniGame: 'weights',
+        artifactPhoto: {
+          src: '/images/indus-chert-weights.jpg',
+          alt: 'Graduated set of standardized cubical banded chert stone weights from Mohenjo-daro',
+          caption: 'Standardized cubical chert stone weights doubling in binary ratios (1, 2, 4, 8, 16, 32, 64).',
+        },
       },
       {
         id: 'zaya-pillared-hall',

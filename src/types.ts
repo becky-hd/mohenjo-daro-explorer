@@ -58,6 +58,12 @@ export interface ZoneExit {
   direction: Direction;
 }
 
+export interface ArtifactPhoto {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface Hotspot {
   id: string;
   zoneId: ZoneId;
@@ -69,6 +75,7 @@ export interface Hotspot {
   category: 'Architecture' | 'Water & Hygiene' | 'Trade & Script' | 'Social Life';
   summary: string;
   modernComparison: string;
+  gallery?: ArtifactPhoto[];
   vocabTerm?: {
     word: string;
     definition: string;
@@ -85,6 +92,7 @@ export interface DialogueChoice {
   sourceCitation: string;
   unlocksConcept?: string;
   triggersMiniGame?: 'weights' | 'drainage';
+  artifactPhoto?: ArtifactPhoto;
 }
 
 export interface KeywordAnswer {

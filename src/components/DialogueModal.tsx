@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DialogueChoice, NpcCharacter } from '../types';
+import { ArtifactPhoto, DialogueChoice, NpcCharacter } from '../types';
 import { NpcPortrait } from './NpcPortrait';
 
 interface DialogueModalProps {
@@ -19,6 +19,7 @@ interface ChatEntry {
   sourceCitation?: string;
   unlocksConcept?: string;
   triggersMiniGame?: 'weights' | 'drainage';
+  artifactPhoto?: ArtifactPhoto;
 }
 
 export const DialogueModal: React.FC<DialogueModalProps> = ({
@@ -44,6 +45,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
         sourceCitation: choice.sourceCitation,
         unlocksConcept: choice.unlocksConcept,
         triggersMiniGame: choice.triggersMiniGame,
+        artifactPhoto: choice.artifactPhoto,
       },
     ]);
   };
@@ -119,6 +121,16 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
               <div className="chat-bubble npc-bubble">
                 <div className="bubble-speaker">{npc.name}</div>
                 <p>{entry.reply}</p>
+                {entry.artifactPhoto && (
+                  <figure className="dialogue-photo-figure">
+                    <img
+                      src={entry.artifactPhoto.src}
+                      alt={entry.artifactPhoto.alt}
+                      className="dialogue-photo-img"
+                    />
+                    <figcaption className="gallery-caption">{entry.artifactPhoto.caption}</figcaption>
+                  </figure>
+                )}
                 {entry.modernReaction && (
                   <div className="modern-reaction">
                     <strong>Your Reaction:</strong> “{entry.modernReaction}”

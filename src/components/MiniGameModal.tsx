@@ -83,6 +83,29 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
           </div>
 
           <div className="minigame-body">
+            <div className="minigame-photo-strip">
+              <figure className="gallery-figure">
+                <img
+                  src="/images/indus-chert-weights.jpg"
+                  alt="Seven graduated cubical banded chert stone weights from Mohenjo-daro"
+                  className="gallery-img gallery-img-compact"
+                />
+                <figcaption className="gallery-caption">
+                  Standardized Indus cubical chert weights (binary ratios 1–64)
+                </figcaption>
+              </figure>
+              <figure className="gallery-figure">
+                <img
+                  src="/images/indus-balance-scale.jpg"
+                  alt="Ancient Harappan merchant weighing red carnelian beads against cubical chert stone weights"
+                  className="gallery-img gallery-img-compact"
+                />
+                <figcaption className="gallery-caption">
+                  Balancing carnelian beads against chert cubes on a Harappan scale
+                </figcaption>
+              </figure>
+            </div>
+
             <p className="minigame-intro">
               Across 1 million square kilometers, Indus traders used binary stone weight cubes (1, 2, 4, 8, 16, 32) so
               cities could trade fairly without a royal tax emperor! Select chert cubes to balance each shipment.

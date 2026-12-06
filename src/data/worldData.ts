@@ -793,6 +793,18 @@ export const HOTSPOTS: Hotspot[] = [
       'Block 8A and Block 6A may have once joined as a single two-storey complex—possibly sporting a public signboard like the famous 10-sign inscription found at the Indus city of Dholavira! Carved steatite stamp seals (often showing elephants, bulls, or unicorns beneath Indus script) stamped clay tags on trade goods. Even today, no scholar has deciphered the Indus script!',
     modernComparison:
       'It’s one of history’s greatest unsolved puzzles—imagine finding thousands of ancient logos and street signs, and still trying to crack their code!',
+    gallery: [
+      {
+        src: '/images/indus-elephant-seal.jpg',
+        alt: 'Carved cream steatite square stamp seal showing an Indian elephant below five geometric Indus script pictographs',
+        caption: 'Steatite Elephant Stamp Seal — Carved soapstone seals paired animal emblems with Indus script (cf. Jansen 1993, Fig. 1).',
+      },
+      {
+        src: '/images/dholavira-signboard.jpg',
+        alt: 'Reconstruction of a weathered wooden public signboard inlaid with ten white gypsum Indus script symbols mounted above a baked-brick street corner building',
+        caption: 'Public Indus Script Signboard — Reconstruction inspired by the 10-sign Dholavira signboard above Mohenjo-daro’s Block 6A/8A crossroads (cf. Green 2017, Fig. 8).',
+      },
+    ],
     vocabTerm: {
       word: 'Stamp Seal',
       definition: 'A small carved soapstone (steatite) square pressed into wet clay to mark ownership, identity, or sealed trade packages.',
@@ -929,6 +941,18 @@ export const HOTSPOTS: Hotspot[] = [
       'Across Mohenjo-daro, Harappa, Dholavira, and hundreds of towns, merchants used the EXACT same precision-carved stone weight system! Lower weights doubled step by step (1, 2, 4, 8, 16, 32, 64), while larger ones followed a decimal system (160, 200, 320, 640)—allowing fair trade without a single emperor.',
     modernComparison:
       'Like everyone agreeing on grams and kilograms across a million square kilometers so nobody gets cheated at the market!',
+    gallery: [
+      {
+        src: '/images/indus-chert-weights.jpg',
+        alt: 'Seven graduated cubical banded chert stone weights arranged in ascending sizes from small to large on a museum plinth',
+        caption: 'Standardized Banded Chert Weights — Precision-cut cubes doubling in binary ratios (1, 2, 4, 8, 16, 32, 64) used across all five Indus cities.',
+      },
+      {
+        src: '/images/indus-balance-scale.jpg',
+        alt: 'Ancient Harappan merchant holding a wooden-beam balance scale with copper pans weighing red carnelian beads against cubical chert stone weights',
+        caption: 'Weighing Trade Goods in Action — Balancing polished carnelian beads against standardized chert cubes beside a carved stamp seal.',
+      },
+    ],
     sourceCitation: 'Green (2017), pp. 207–208',
   },
   {
