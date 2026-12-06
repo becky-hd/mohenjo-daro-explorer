@@ -7,6 +7,7 @@ import { NPCS } from '../data/npcs';
 interface EvidenceReportModalProps {
   progress: GameProgress;
   onAnswerEvidence: (statementId: string, correct: boolean) => void;
+  onUpdateTravelerName: (name: string) => void;
   onResetGame: () => void;
   onClose: () => void;
 }
@@ -14,11 +15,15 @@ interface EvidenceReportModalProps {
 export const EvidenceReportModal: React.FC<EvidenceReportModalProps> = ({
   progress,
   onAnswerEvidence,
+  onUpdateTravelerName,
   onResetGame,
   onClose,
 }) => {
   const [answers, setAnswers] = useState<Record<string, boolean>>({});
   const [copiedNotice, setCopiedNotice] = useState(false);
+  const [nameDraft, setNameDraft] = useState(
+    progress.travelerName === 'Time Traveler' ? '' : progress.travelerName
+  );
 
   const handleVote = (id: string, guess: boolean, expected: boolean) => {
     if (answers[id] !== undefined) return;
@@ -46,9 +51,13 @@ export const EvidenceReportModal: React.FC<EvidenceReportModalProps> = ({
         : 'Junior Chrono-Explorer';
 
   const handleCopyReport = async () => {
+    const cleanDisplayName = nameDraft.trim() || 'Time Traveler';
+    if (nameDraft.trim()) {
+      onUpdateTravelerName(nameDraft);
+    }
     const text = [
       `CHRONO-FOOTSTEPS: MOHENJO-DARO (c. 2200 BCE) — FIELD REPORT`,
-      `Explorer: ${progress.travelerName}`,
+      `Explorer: ${cleanDisplayName}`,
       `Rank: ${rankTitle} (${overallPercent}% Complete)`,
       `Citizens Interviewed: ${progress.talkedNpcIds.length}/${NPCS.length}`,
       `Archaeological Clues Logged: ${progress.discoveredHotspotIds.length}/${HOTSPOTS.length}`,
@@ -83,7 +92,9 @@ export const EvidenceReportModal: React.FC<EvidenceReportModalProps> = ({
         <div className="report-body">
           <div className="rank-banner">
             <div>
-              <div className="rank-label">Explorer Rank for {progress.travelerName}</div>
+              <div className="rank-label">
+                {nameDraft.trim() ? `Explorer Rank · ${nameDraft.trim()}` : 'Explorer Rank'}
+              </div>
               <h3 className="rank-name">{rankTitle}</h3>
             </div>
             <div className="rank-metrics">
@@ -152,6 +163,24 @@ export const EvidenceReportModal: React.FC<EvidenceReportModalProps> = ({
               Session Check: {sessionCorrect}/{totalAnswered} verified!
             </div>
           )}
+
+          <div className="report-name-row">
+            <label htmlFor="report-student-name" className="report-name-label">
+              Name for Class Report (optional):
+            </label>
+            <input
+              id="report-student-name"
+              type="text"
+              className="report-name-input"
+              maxLength={24}
+              placeholder="e.g., Maya or Leo"
+              value={nameDraft}
+              onChange={(e) => {
+                setNameDraft(e.target.value);
+                onUpdateTravelerName(e.target.value);
+              }}
+            />
+          </div>
 
           <div className="report-footer-actions">
             <button type="button" className="btn-secondary" onClick={onResetGame}>

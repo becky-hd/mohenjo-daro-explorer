@@ -152,9 +152,15 @@ button {
   border-color: var(--indus-teal);
 }
 
+.intro-launch-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
 .btn-launch {
-  padding: 12px 22px;
-  font-size: 1rem;
+  padding: 14px 30px;
+  font-size: 1.06rem;
 }
 
 .intro-sources {
@@ -1624,6 +1630,34 @@ button {
   font-weight: 800;
   color: var(--indus-teal-dark);
   text-align: right;
+}
+
+.report-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f5ead6;
+  border: 1.5px solid #d5b482;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.report-name-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #462c1c;
+}
+
+.report-name-input {
+  flex: 1 1 180px;
+  max-width: 260px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #c5a377;
+  background: #fffdf9;
+  font-size: 0.9rem;
+  color: var(--ink);
 }
 
 .report-footer-actions {

@@ -33,7 +33,6 @@ type ActiveModal =
 export const App: React.FC = () => {
   const existingSave = useMemo(() => loadProgress(), []);
   const [hasStarted, setHasStarted] = useState<boolean>(existingSave !== null);
-  const [nameInput, setNameInput] = useState<string>(existingSave?.travelerName ?? '');
   const [progress, setProgress] = useState<GameProgress>(() => existingSave ?? createInitialProgress());
 
   const [spawnPos, setSpawnPos] = useState<{ x: number; y: number }>(() => {
@@ -73,15 +72,20 @@ export const App: React.FC = () => {
     [progress.currentZone]
   );
 
-  const handleStartJourney = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanName = sanitizeTravelerName(nameInput);
-    const fresh = createInitialProgress(cleanName);
+  const handleStartJourney = () => {
+    const fresh = createInitialProgress();
     setProgress(fresh);
     setSpawnPos(CITY_ZONES['river-docks'].defaultSpawn);
     setArrivalMessage(CITY_ZONES['river-docks'].arrivalBanner);
     setHasStarted(true);
     playTone('zone', soundEnabled);
+  };
+
+  const handleUpdateTravelerName = (rawName: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      travelerName: sanitizeTravelerName(rawName),
+    }));
   };
 
   const handleZoneTransition = useCallback(
@@ -220,25 +224,11 @@ export const App: React.FC = () => {
             <div className="highlight-pill">🌾 3 Hands-On Indus Labs</div>
           </div>
 
-          <form className="intro-form" onSubmit={handleStartJourney}>
-            <label htmlFor="explorer-name" className="intro-label">
-              Your Modern Explorer Name (optional):
-            </label>
-            <div className="intro-input-row">
-              <input
-                id="explorer-name"
-                type="text"
-                className="intro-input"
-                maxLength={24}
-                placeholder="e.g., Maya, Leo, or Time Traveler"
-                value={nameInput}
-                onChange={(e) => setNameInput(e.target.value)}
-              />
-              <button type="submit" className="btn-primary btn-launch">
-                Enter Mohenjo-daro →
-              </button>
-            </div>
-          </form>
+          <div className="intro-launch-wrap">
+            <button type="button" className="btn-primary btn-launch" onClick={handleStartJourney}>
+              Enter Mohenjo-daro →
+            </button>
+          </div>
 
           <p className="intro-sources">
             Grounded in archaeological research by Adam S. Green (2017, <em>Cambridge Archaeological Journal</em>),
@@ -508,6 +498,7 @@ export const App: React.FC = () => {
         <EvidenceReportModal
           progress={progress}
           onAnswerEvidence={handleAnswerEvidence}
+          onUpdateTravelerName={handleUpdateTravelerName}
           onResetGame={() => setActiveModal({ type: 'confirm-reset' })}
           onClose={() => setActiveModal({ type: 'none' })}
         />
