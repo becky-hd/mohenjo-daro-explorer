@@ -1013,20 +1013,48 @@ function drawPlayer(
 function drawBuildingPhotoBadge(ctx: CanvasRenderingContext2D, ob: RectObstacle): void {
   if (!BUILDING_PHOTOS[ob.id]) return;
   ctx.save();
-  const bw = 42;
-  const bh = 18;
-  const bx = ob.x + ob.w - bw - 5;
-  const by = ob.y + 5;
-  ctx.fillStyle = 'rgba(24, 53, 66, 0.9)';
-  drawRoundedRect(ctx, bx, by, bw, bh, 9);
+  const bw = 74;
+  const bh = 22;
+  const bx = ob.x + ob.w - bw - 6;
+  const by = ob.y + 6;
+
+  // Soft shadow for depth
+  ctx.fillStyle = 'rgba(28, 16, 8, 0.28)';
+  drawRoundedRect(ctx, bx + 1.5, by + 2, bw, bh, 11);
   ctx.fill();
-  ctx.strokeStyle = '#F3C978';
-  ctx.lineWidth = 1.2;
+
+  // High-contrast vibrant teal pill with warm cream border
+  ctx.fillStyle = '#1B6F82';
+  drawRoundedRect(ctx, bx, by, bw, bh, 11);
+  ctx.fill();
+  ctx.strokeStyle = '#FFF5DF';
+  ctx.lineWidth = 1.6;
   ctx.stroke();
-  ctx.fillStyle = '#FFF9EE';
-  ctx.font = '700 10px system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('📷', bx + bw / 2, by + 13);
+
+  // Crisp vector white camera icon (left side of pill)
+  const ix = bx + 9;
+  const iy = by + 6.5;
+  ctx.fillStyle = '#FFFFFF';
+  // Top viewfinder bump
+  ctx.fillRect(ix + 3.5, iy - 2, 5, 2.5);
+  // Camera body
+  drawRoundedRect(ctx, ix, iy, 13, 9.5, 2);
+  ctx.fill();
+  // Lens cutout & glint
+  ctx.fillStyle = '#1B6F82';
+  ctx.beginPath();
+  ctx.arc(ix + 6.5, iy + 4.8, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath();
+  ctx.arc(ix + 6.5, iy + 4.8, 1.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bold crisp "PHOTO" label
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 9.5px system-ui, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('PHOTO', bx + 26, by + 14.5);
   ctx.restore();
 }
 
