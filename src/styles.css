@@ -561,6 +561,12 @@ button {
   color: #1c5c3b;
 }
 
+.target-3d {
+  background: #183542;
+  border-color: #f3c978;
+  color: #fff9ee;
+}
+
 .controls-hint {
   font-size: 0.82rem;
   color: var(--ink-muted);
@@ -1489,6 +1495,122 @@ button {
   border-radius: 10px;
   padding: 9px 16px;
   font-weight: 800;
+}
+
+/* === CITADEL 3D RECONSTRUCTION MODAL === */
+.modal-3d {
+  max-width: 960px;
+}
+
+.switcher-3d {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 18px;
+  background: #f3e6d1;
+  border-bottom: 1.5px solid var(--border-warm);
+}
+
+.switch-3d-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #c9a77a;
+  background: #fffdf8;
+  color: #4a2c18;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.switch-3d-btn:hover {
+  border-color: var(--indus-teal);
+  background: #edf8fa;
+}
+
+.switch-3d-active {
+  background: var(--indus-teal);
+  border-color: var(--indus-teal-dark);
+  color: #ffffff;
+}
+
+.body-3d {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+.viewport-3d-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.canvas-3d {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 370;
+  border-radius: 14px;
+  border: 2.5px solid #7f4328;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: var(--shadow-md);
+}
+
+.canvas-3d:active {
+  cursor: grabbing;
+}
+
+.controls-3d {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-compact {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+}
+
+.info-3d-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-3d-col h3 {
+  font-size: 1.12rem;
+  color: var(--terracotta-dark);
+}
+
+.summary-3d {
+  margin: 0;
+  line-height: 1.58;
+  font-size: 0.93rem;
+  color: #36281f;
+}
+
+.facts-3d-box {
+  background: #f5ead6;
+  border: 1.5px solid #d5b482;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.facts-3d-box ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 820px) {
+  .body-3d {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {

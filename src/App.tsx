@@ -6,9 +6,15 @@ import { DialogueModal } from './components/DialogueModal';
 import { HotspotModal } from './components/HotspotModal';
 import { MiniGameModal } from './components/MiniGameModal';
 import { ChronoMapModal } from './components/ChronoMapModal';
+import { Citadel3DModal } from './components/Citadel3DModal';
 import { CityMiniMap } from './components/CityMiniMap';
 import { FieldJournalModal } from './components/FieldJournalModal';
 import { EvidenceReportModal } from './components/EvidenceReportModal';
+import {
+  CITADEL_3D_MODELS,
+  Citadel3DModelSpec,
+  findCitadel3DModelByObstacle,
+} from './data/citadel3dModels';
 import { DialogueChoice, GameProgress, Hotspot, NpcCharacter, ZoneId } from './types';
 import {
   clearProgress,
@@ -27,6 +33,7 @@ type ActiveModal =
   | { type: 'map' }
   | { type: 'journal' }
   | { type: 'report' }
+  | { type: 'citadel-3d'; model: Citadel3DModelSpec }
   | { type: 'confirm-reset' };
 
 export const App: React.FC = () => {
@@ -169,6 +176,16 @@ export const App: React.FC = () => {
     }));
     playTone('discover', soundEnabled);
   };
+
+  const handleInspect3DBuilding = useCallback(
+    (obstacleId: string) => {
+      const found = findCitadel3DModelByObstacle(obstacleId);
+      if (!found) return;
+      setActiveModal({ type: 'citadel-3d', model: found });
+      playTone('discover', soundEnabled);
+    },
+    [soundEnabled]
+  );
 
   const handleTriggerNearby = () => {
     if (!nearby) return;
@@ -325,6 +342,7 @@ export const App: React.FC = () => {
             onZoneTransition={handleZoneTransition}
             onOpenNpc={handleOpenNpc}
             onOpenHotspot={handleOpenHotspot}
+            onInspect3DBuilding={handleInspect3DBuilding}
             onNearbyChange={setNearby}
           />
 
@@ -441,6 +459,21 @@ export const App: React.FC = () => {
               </button>
             );
           })}
+          {(progress.currentZone === 'great-bath' || progress.currentZone === 'pillared-hall') && (
+            <button
+              type="button"
+              className="target-pill target-3d"
+              onClick={() => {
+                const defaultModel =
+                  CITADEL_3D_MODELS.find((m) => m.zoneId === progress.currentZone) ??
+                  CITADEL_3D_MODELS[0];
+                setActiveModal({ type: 'citadel-3d', model: defaultModel });
+                playTone('discover', soundEnabled);
+              }}
+            >
+              🧊 3D Citadel Views
+            </button>
+          )}
         </div>
         <div className="controls-hint">
           Move: <strong>WASD / Arrows / Click</strong> · Interact: <strong>E / Space / Click</strong>
@@ -500,6 +533,13 @@ export const App: React.FC = () => {
           progress={progress}
           onAnswerEvidence={handleAnswerEvidence}
           onResetGame={() => setActiveModal({ type: 'confirm-reset' })}
+          onClose={() => setActiveModal({ type: 'none' })}
+        />
+      )}
+
+      {activeModal.type === 'citadel-3d' && (
+        <Citadel3DModal
+          initialModel={activeModal.model}
           onClose={() => setActiveModal({ type: 'none' })}
         />
       )}
