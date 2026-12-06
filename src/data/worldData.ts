@@ -939,9 +939,14 @@ export const HOTSPOTS: Hotspot[] = [
       'A combination travelers’ inn, storage hall, and public drinking fountain—showing the city became even MORE open and public over time.',
     gallery: [
       {
+        src: '/images/block8a-hostel-interior.jpg',
+        alt: 'Reconstruction of Block 8A Travelers Hostel with 1.5m walls, brick buttresses supporting an overhanging upper storey, sleeping mats, storage, and lane well',
+        caption: 'Block 8A Travelers’ Hostel — Buttresses supported an overhanging second storey over Central Street while the well opened directly to passersby (Green 2017, Figs. 6–9).',
+      },
+      {
         src: '/images/blocks-6a-8a-street.jpg',
-        alt: 'Block 8A overhanging two-storey baked-brick hostel with a cylindrical brick well opened directly onto the public lane',
-        caption: 'Block 8A Hostel & Public Lane Well — Buttresses supported an overhanging second storey while the well opened directly to passersby (Green 2017, Figs. 6–9).',
+        alt: 'Street-level view of Block 8A hostel across the lane from Block 6A public bench at First and Central Streets',
+        caption: 'Crossroads View — Block 8A and Block 6A sat prominently at the intersection of First Street and Central Street.',
       },
     ],
     vocabTerm: {

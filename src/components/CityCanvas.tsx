@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { CITY_ZONES, HOTSPOTS, WORLD_HEIGHT, WORLD_WIDTH } from '../data/worldData';
+import { BUILDING_PHOTOS } from '../data/buildingPhotos';
 import { NPCS } from '../data/npcs';
 import { AmbientProp, CityZone, Hotspot, NpcCharacter, RectObstacle, ZoneExit, ZoneId } from '../types';
 
@@ -20,6 +21,7 @@ interface CityCanvasProps {
   onZoneTransition: (targetZone: ZoneId, spawnX: number, spawnY: number) => void;
   onOpenNpc: (npc: NpcCharacter) => void;
   onOpenHotspot: (hotspot: Hotspot) => void;
+  onOpenBuildingPhoto: (obstacleId: string) => void;
   onNearbyChange: (nearby: NearbyInteractable | null) => void;
 }
 
@@ -1008,6 +1010,26 @@ function drawPlayer(
   ctx.restore();
 }
 
+function drawBuildingPhotoBadge(ctx: CanvasRenderingContext2D, ob: RectObstacle): void {
+  if (!BUILDING_PHOTOS[ob.id]) return;
+  ctx.save();
+  const bw = 42;
+  const bh = 18;
+  const bx = ob.x + ob.w - bw - 5;
+  const by = ob.y + 5;
+  ctx.fillStyle = 'rgba(24, 53, 66, 0.9)';
+  drawRoundedRect(ctx, bx, by, bw, bh, 9);
+  ctx.fill();
+  ctx.strokeStyle = '#F3C978';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.fillStyle = '#FFF9EE';
+  ctx.font = '700 10px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('📷', bx + bw / 2, by + 13);
+  ctx.restore();
+}
+
 export const CityCanvas: React.FC<CityCanvasProps> = ({
   zoneId,
   spawnPos,
@@ -1018,6 +1040,7 @@ export const CityCanvas: React.FC<CityCanvasProps> = ({
   onZoneTransition,
   onOpenNpc,
   onOpenHotspot,
+  onOpenBuildingPhoto,
   onNearbyChange,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -1331,6 +1354,7 @@ export const CityCanvas: React.FC<CityCanvasProps> = ({
       // Obstacles & architecture
       for (const ob of zone.obstacles) {
         drawObstacle(ctx, ob, timeSec);
+        drawBuildingPhotoBadge(ctx, ob);
       }
 
       // Ambient props above ground (palms, boats, carts, banners, pottery, awnings)
@@ -1438,6 +1462,21 @@ export const CityCanvas: React.FC<CityCanvasProps> = ({
           p.targetY = hs.y;
           p.pendingAction = { kind: 'hotspot', hotspot: hs };
         }
+        return;
+      }
+    }
+
+    // Did user click a photographed building (e.g., Courtyard House, Artisan Home, Block 9, Block 6 Shops, Hostel)?
+    const zone = CITY_ZONES[zoneId];
+    for (const ob of zone.obstacles) {
+      if (
+        BUILDING_PHOTOS[ob.id] &&
+        clickX >= ob.x &&
+        clickX <= ob.x + ob.w &&
+        clickY >= ob.y &&
+        clickY <= ob.y + ob.h
+      ) {
+        onOpenBuildingPhoto(ob.id);
         return;
       }
     }
