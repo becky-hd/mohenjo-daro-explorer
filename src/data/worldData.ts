@@ -534,7 +534,7 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     groundColor: '#EFE0C4',
     streetColor: '#E1CBA4',
     ambientHint: 'Walk around the shimmering 160-cubic-meter Great Bath and talk with Dara, the Citadel Civic Elder!',
-    arrivalBanner: 'You climb the ramp to the Western Citadel, 12 meters above the Indus plains! Click any Citadel building with a 🧊 3D badge to inspect a rotatable 3D reconstruction of it in its prime!',
+    arrivalBanner: 'You climb the ramp to the Western Citadel, 12 meters above the Indus plains. Sunlight glitters across the watertight Great Bath—found nowhere else in the ancient world!',
     scenePhoto: {
       src: '/images/citadel-great-bath.jpg',
       alt: 'Golden-hour reconstruction of Mohenjo-daro Great Bath atop the Western Citadel showing the turquoise baked-brick pool, staircases, colonnaded verandas, and Lower City extending toward the Indus River',
@@ -642,7 +642,7 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     groundColor: '#EDDDBE',
     streetColor: '#DFC79E',
     ambientHint: 'Meet Zaya, an envoy visiting from Harappa, inspect the chert stone weights, and test your trading skills!',
-    arrivalBanner: 'Twenty brick piers cast cool shadows across the Pillared Assembly Hall. Click any Citadel building to explore its 3D prime reconstruction, or meet Zaya by the weighing terrace!',
+    arrivalBanner: 'Twenty brick piers cast cool shadows across the Pillared Assembly Hall. Merchants from Harappa, Dholavira, and Rakhigarhi weigh goods with identical stone cubes!',
     scenePhoto: {
       src: '/images/citadel-pillared-hall.jpg',
       alt: 'Sunlit interior reconstruction of the Pillared Assembly Hall in Area L with symmetrical baked-brick piers, timber ceiling beams, and diverse elders and merchants meeting peacefully',

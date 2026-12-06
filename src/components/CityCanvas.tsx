@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { CITY_ZONES, HOTSPOTS, WORLD_HEIGHT, WORLD_WIDTH } from '../data/worldData';
-import { findCitadel3DModelByObstacle } from '../data/citadel3dModels';
 import { NPCS } from '../data/npcs';
 import { AmbientProp, CityZone, Hotspot, NpcCharacter, RectObstacle, ZoneExit, ZoneId } from '../types';
 
@@ -21,7 +20,6 @@ interface CityCanvasProps {
   onZoneTransition: (targetZone: ZoneId, spawnX: number, spawnY: number) => void;
   onOpenNpc: (npc: NpcCharacter) => void;
   onOpenHotspot: (hotspot: Hotspot) => void;
-  onInspect3DBuilding: (obstacleId: string) => void;
   onNearbyChange: (nearby: NearbyInteractable | null) => void;
 }
 
@@ -905,29 +903,6 @@ function drawPlayer(
   ctx.restore();
 }
 
-function drawCitadel3DBadge(ctx: CanvasRenderingContext2D, ob: RectObstacle, time: number): void {
-  if (ob.kind === 'pillar' || ob.id === 'colonnade-north') return;
-  if (!findCitadel3DModelByObstacle(ob.id)) return;
-  ctx.save();
-  const pulse = 0.85 + Math.sin(time * 3.2) * 0.15;
-  const bw = 54;
-  const bh = 18;
-  const bx = ob.x + ob.w - bw - 4;
-  const by = ob.y + 4;
-  ctx.globalAlpha = pulse;
-  ctx.fillStyle = '#183542';
-  drawRoundedRect(ctx, bx, by, bw, bh, 9);
-  ctx.fill();
-  ctx.strokeStyle = '#F3C978';
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-  ctx.fillStyle = '#FFF9EE';
-  ctx.font = '800 9.5px system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('🧊 3D', bx + bw / 2, by + 12.5);
-  ctx.restore();
-}
-
 export const CityCanvas: React.FC<CityCanvasProps> = ({
   zoneId,
   spawnPos,
@@ -938,7 +913,6 @@ export const CityCanvas: React.FC<CityCanvasProps> = ({
   onZoneTransition,
   onOpenNpc,
   onOpenHotspot,
-  onInspect3DBuilding,
   onNearbyChange,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -1248,9 +1222,6 @@ export const CityCanvas: React.FC<CityCanvasProps> = ({
       // Obstacles & architecture
       for (const ob of zone.obstacles) {
         drawObstacle(ctx, ob, timeSec);
-        if (zoneId === 'great-bath' || zoneId === 'pillared-hall') {
-          drawCitadel3DBadge(ctx, ob, timeSec);
-        }
       }
 
       // Ambient props above ground (palms, boats, carts, banners, pottery, awnings)
@@ -1359,23 +1330,6 @@ export const CityCanvas: React.FC<CityCanvasProps> = ({
           p.pendingAction = { kind: 'hotspot', hotspot: hs };
         }
         return;
-      }
-    }
-
-    // Did user click a Citadel building to view its 3D prime reconstruction?
-    if (zoneId === 'great-bath' || zoneId === 'pillared-hall') {
-      const zone = CITY_ZONES[zoneId];
-      for (const ob of zone.obstacles) {
-        if (
-          clickX >= ob.x &&
-          clickX <= ob.x + ob.w &&
-          clickY >= ob.y &&
-          clickY <= ob.y + ob.h &&
-          findCitadel3DModelByObstacle(ob.id)
-        ) {
-          onInspect3DBuilding(ob.id);
-          return;
-        }
       }
     }
 
