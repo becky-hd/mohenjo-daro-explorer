@@ -6,6 +6,7 @@ import { DialogueModal } from './components/DialogueModal';
 import { HotspotModal } from './components/HotspotModal';
 import { MiniGameModal } from './components/MiniGameModal';
 import { ChronoMapModal } from './components/ChronoMapModal';
+import { CityMiniMap } from './components/CityMiniMap';
 import { FieldJournalModal } from './components/FieldJournalModal';
 import { EvidenceReportModal } from './components/EvidenceReportModal';
 import { DialogueChoice, GameProgress, Hotspot, NpcCharacter, ZoneId } from './types';
@@ -353,6 +354,14 @@ export const App: React.FC = () => {
               </button>
             </div>
           )}
+
+          {/* Always-Visible City Mini-Map in Lower-Left Corner */}
+          <CityMiniMap
+            currentZone={progress.currentZone}
+            visitedZones={progress.visitedZones}
+            onFastTravel={handleFastTravel}
+            onExpandMap={() => setActiveModal({ type: 'map' })}
+          />
 
           {/* Compact Touch / Mouse D-Pad in Bottom-Right */}
           <div className="dpad-cluster" aria-label="Directional walk controls">

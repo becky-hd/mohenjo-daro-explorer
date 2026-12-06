@@ -402,6 +402,112 @@ button {
   background: var(--indus-teal);
 }
 
+/* === LOWER-LEFT CITY MINI-MAP === */
+.city-minimap {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  width: 212px;
+  background: rgba(250, 245, 235, 0.92);
+  border: 2.5px solid #7f4328;
+  border-radius: 12px;
+  padding: 6px 7px;
+  box-shadow: 0 8px 20px rgba(32, 18, 10, 0.34);
+  z-index: 4;
+  backdrop-filter: blur(2px);
+}
+
+.minimap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  padding: 0 2px;
+}
+
+.minimap-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #3d2212;
+  letter-spacing: 0.02em;
+}
+
+.minimap-expand-btn {
+  background: #f0dfc2;
+  border: 1px solid #bfa074;
+  border-radius: 6px;
+  width: 20px;
+  height: 20px;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #4a2a16;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minimap-expand-btn:hover {
+  background: #e6cca2;
+}
+
+.minimap-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  border: 1px solid #c9aa7c;
+}
+
+.minimap-node {
+  cursor: pointer;
+}
+
+.minimap-pulse-ring {
+  animation: minimapPulse 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes minimapPulse {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.22);
+  }
+}
+
+.minimap-location-caption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 0 2px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #1f2a38;
+}
+
+.minimap-you-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1.5px rgba(37, 99, 235, 0.45);
+  flex-shrink: 0;
+}
+
+.minimap-location-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* === BOTTOM HUD FOOTER === */
 .hud-footer {
   display: flex;
@@ -1395,5 +1501,10 @@ button {
   .npc-header-left {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .city-minimap {
+    width: 152px;
+    left: 8px;
+    bottom: 8px;
   }
 }
