@@ -1,0 +1,165 @@
+export type ZoneId =
+  | 'river-docks'
+  | 'crossroads'
+  | 'block1-workshop'
+  | 'hr-neighborhood'
+  | 'great-bath'
+  | 'pillared-hall';
+
+export type SocialClassTag =
+  | 'Merchant & River Guild'
+  | 'Civic Scribe & Clerk'
+  | 'Master Craft Artificer'
+  | 'Working-Class Civic Builder'
+  | 'Wealthy Household Elder'
+  | 'Citadel Civic Coordinator'
+  | 'Inter-City Envoy';
+
+export type Direction = 'north' | 'south' | 'east' | 'west';
+
+export interface RectObstacle {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  kind:
+    | 'brick-building'
+    | 'courtyard-house'
+    | 'modest-house'
+    | 'public-hall'
+    | 'great-bath-pool'
+    | 'kiln-room'
+    | 'river'
+    | 'bund-wall'
+    | 'pillar'
+    | 'well'
+    | 'bench'
+    | 'brick-pile'
+    | 'market-stall'
+    | 'granary-platform';
+  label?: string;
+  sublabel?: string;
+  height?: number;
+  roofTone?: 'terracotta' | 'ochre' | 'sandstone' | 'timber' | 'citadel';
+  walkable?: boolean;
+}
+
+export interface ZoneExit {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  targetZone: ZoneId;
+  spawnX: number;
+  spawnY: number;
+  label: string;
+  direction: Direction;
+}
+
+export interface Hotspot {
+  id: string;
+  zoneId: ZoneId;
+  x: number;
+  y: number;
+  title: string;
+  shortLabel: string;
+  icon: 'seal' | 'well' | 'drain' | 'kiln' | 'bench' | 'boat' | 'bund' | 'weights' | 'bath' | 'bricks' | 'sign' | 'pillar' | 'mystery' | 'wall';
+  category: 'Architecture' | 'Water & Hygiene' | 'Trade & Script' | 'Social Life';
+  summary: string;
+  modernComparison: string;
+  vocabTerm?: {
+    word: string;
+    definition: string;
+  };
+  sourceCitation: string;
+}
+
+export interface DialogueChoice {
+  id: string;
+  playerPrompt: string;
+  npcReply: string;
+  modernReaction: string;
+  archaeologistNote: string;
+  sourceCitation: string;
+  unlocksConcept?: string;
+  triggersMiniGame?: 'weights' | 'drainage';
+}
+
+export interface KeywordAnswer {
+  keywords: string[];
+  npcReply: string;
+  archaeologistNote: string;
+  sourceCitation: string;
+}
+
+export interface NpcCharacter {
+  id: string;
+  name: string;
+  title: string;
+  socialClass: SocialClassTag;
+  zoneId: ZoneId;
+  x: number;
+  y: number;
+  avatarStyle: {
+    skin: string;
+    tunic: string;
+    shawl: string;
+    accent: string;
+    hair: string;
+    accessory: 'turban' | 'headband' | 'necklace' | 'apron' | 'scarf' | 'crown-band' | 'bangles';
+  };
+  greeting: string;
+  classPerspective: string;
+  choices: DialogueChoice[];
+  keywordAnswers: KeywordAnswer[];
+  fallbackReply: string;
+}
+
+export interface AmbientProp {
+  kind: 'palm' | 'pottery' | 'cart' | 'boat' | 'drain-channel' | 'banner' | 'awning' | 'steps' | 'street-label';
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  label?: string;
+  color?: string;
+}
+
+export interface CityZone {
+  id: ZoneId;
+  name: string;
+  ancientSubtitle: string;
+  elevationLabel: string;
+  areaCode: string;
+  groundColor: string;
+  streetColor: string;
+  ambientHint: string;
+  arrivalBanner: string;
+  mapCoords: { x: number; y: number };
+  defaultSpawn: { x: number; y: number };
+  obstacles: RectObstacle[];
+  exits: ZoneExit[];
+  props: AmbientProp[];
+}
+
+export interface EvidenceStatement {
+  id: string;
+  claim: string;
+  isTrueForMohenjoDaro: boolean;
+  explanation: string;
+  sourceCitation: string;
+}
+
+export interface GameProgress {
+  travelerName: string;
+  currentZone: ZoneId;
+  visitedZones: ZoneId[];
+  talkedNpcIds: string[];
+  askedChoiceIds: string[];
+  discoveredHotspotIds: string[];
+  completedMiniGames: ('weights' | 'drainage')[];
+  solvedEvidenceIds: string[];
+  evidenceScore: number;
+}

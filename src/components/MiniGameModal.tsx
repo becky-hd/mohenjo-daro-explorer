@@ -1,0 +1,276 @@
+import React, { useState } from 'react';
+import {
+  DRAINAGE_STEPS,
+  INDUS_WEIGHT_DENOMINATIONS,
+  WEIGHT_ORDERS,
+} from '../data/challenges';
+
+interface MiniGameModalProps {
+  game: 'weights' | 'drainage';
+  alreadyCompleted: boolean;
+  onComplete: (game: 'weights' | 'drainage') => void;
+  onClose: () => void;
+}
+
+const SHUFFLED_DRAIN_IDS = ['step-chute', 'step-well', 'step-drain', 'step-platform'];
+
+export const MiniGameModal: React.FC<MiniGameModalProps> = ({
+  game,
+  alreadyCompleted,
+  onComplete,
+  onClose,
+}) => {
+  // Weights mini-game state
+  const [orderIndex, setOrderIndex] = useState(0);
+  const [selectedWeights, setSelectedWeights] = useState<number[]>([]);
+  const [weightFeedback, setWeightFeedback] = useState<string>('');
+  const [weightsWon, setWeightsWon] = useState(alreadyCompleted && game === 'weights');
+
+  // Drainage blueprint mini-game state
+  const [chosenOrder, setChosenOrder] = useState<string[]>([]);
+  const [drainFeedback, setDrainFeedback] = useState<string>('');
+  const [drainWon, setDrainWon] = useState(alreadyCompleted && game === 'drainage');
+
+  if (game === 'weights') {
+    const currentOrder = WEIGHT_ORDERS[orderIndex];
+    const currentTotal = selectedWeights.reduce((acc, w) => acc + w, 0);
+    const diff = currentTotal - currentOrder.targetUnits;
+
+    const toggleWeight = (w: number) => {
+      setWeightFeedback('');
+      setSelectedWeights((prev) =>
+        prev.includes(w) ? prev.filter((item) => item !== w) : [...prev, w]
+      );
+    };
+
+    const handleCheckScale = () => {
+      if (currentTotal === currentOrder.targetUnits) {
+        if (orderIndex < WEIGHT_ORDERS.length - 1) {
+          setWeightFeedback(`Perfect balance! ${currentTotal} units verified with Harappan chert cubes!`);
+          setTimeout(() => {
+            setOrderIndex((idx) => idx + 1);
+            setSelectedWeights([]);
+            setWeightFeedback('');
+          }, 950);
+        } else {
+          setWeightsWon(true);
+          setWeightFeedback('All 3 inter-city shipments balanced! You earned the Master Weighmaster Stamp!');
+          onComplete('weights');
+        }
+      } else if (currentTotal < currentOrder.targetUnits) {
+        setWeightFeedback(`Too light by ${currentOrder.targetUnits - currentTotal} units! ${currentOrder.hint}`);
+      } else {
+        setWeightFeedback(`Too heavy by ${currentTotal - currentOrder.targetUnits} units! Remove a cube and try again.`);
+      }
+    };
+
+    const beamTiltClass =
+      diff === 0 ? 'scale-beam scale-balanced' : diff < 0 ? 'scale-beam scale-left' : 'scale-beam scale-right';
+
+    return (
+      <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="minigame-title">
+        <div className="modal-card minigame-modal">
+          <div className="modal-header">
+            <div>
+              <span className="category-pill">Hands-On Indus Math & Trade</span>
+              <h2 id="minigame-title" className="modal-title">
+                ⚖️ Standardized Chert Stone Weights
+              </h2>
+            </div>
+            <button type="button" className="icon-close-btn" onClick={onClose} aria-label="Close challenge">
+              ✕
+            </button>
+          </div>
+
+          <div className="minigame-body">
+            <p className="minigame-intro">
+              Across 1 million square kilometers, Indus traders used binary stone weight cubes (1, 2, 4, 8, 16, 32) so
+              cities could trade fairly without a royal tax emperor! Select chert cubes to balance each shipment.
+            </p>
+
+            {weightsWon ? (
+              <div className="victory-banner">
+                <h3>🏆 Master Weighmaster Badge Unlocked!</h3>
+                <p>
+                  You balanced every shipment using Mohenjo-daro’s standardized binary chert weights—just like merchants
+                  from Harappa, Dholavira, and Mohenjo-daro did over 4,200 years ago!
+                </p>
+                <p className="source-cite">Source: Green (2017), p. 208</p>
+              </div>
+            ) : (
+              <>
+                <div className="order-card">
+                  <div>
+                    <span className="order-step">
+                      Shipment {orderIndex + 1} of {WEIGHT_ORDERS.length} · {currentOrder.origin}
+                    </span>
+                    <div className="order-item">{currentOrder.item}</div>
+                  </div>
+                  <div className="order-target">Target: {currentOrder.targetUnits} units</div>
+                </div>
+
+                <div className="scale-visual" aria-live="polite">
+                  <div className={beamTiltClass}>
+                    <div className="scale-pan">
+                      <span className="pan-label">Trade Cargo</span>
+                      <strong>{currentOrder.targetUnits} u</strong>
+                    </div>
+                    <div className="scale-pivot">▲</div>
+                    <div className="scale-pan">
+                      <span className="pan-label">Your Chert Cubes</span>
+                      <strong>{currentTotal} u</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="weight-cube-row">
+                  {INDUS_WEIGHT_DENOMINATIONS.map((w) => {
+                    const active = selectedWeights.includes(w);
+                    return (
+                      <button
+                        key={w}
+                        type="button"
+                        className={active ? 'weight-cube weight-cube-active' : 'weight-cube'}
+                        onClick={() => toggleWeight(w)}
+                        aria-pressed={active}
+                      >
+                        <span className="cube-num">{w}</span>
+                        <span className="cube-unit">unit{w > 1 ? 's' : ''}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {weightFeedback && <div className="minigame-feedback">{weightFeedback}</div>}
+
+                <div className="modal-actions">
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => {
+                      setSelectedWeights([]);
+                      setWeightFeedback('');
+                    }}
+                  >
+                    Clear Pan
+                  </button>
+                  <button type="button" className="btn-primary" onClick={handleCheckScale}>
+                    Verify Balance
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Drainage & Water Blueprint Challenge
+  const shuffledSteps = SHUFFLED_DRAIN_IDS.map((id) =>
+    DRAINAGE_STEPS.find((s) => s.id === id)!
+  );
+
+  const handleToggleDrainStep = (stepId: string) => {
+    setDrainFeedback('');
+    setChosenOrder((prev) =>
+      prev.includes(stepId) ? prev.filter((id) => id !== stepId) : [...prev, stepId]
+    );
+  };
+
+  const handleCheckDrainage = () => {
+    if (chosenOrder.length !== DRAINAGE_STEPS.length) {
+      setDrainFeedback('Select all 4 stages in the exact order water flows through a Mohenjo-daro home!');
+      return;
+    }
+    const isCorrect = chosenOrder.every((id, idx) => {
+      const step = DRAINAGE_STEPS.find((s) => s.id === id);
+      return step && step.correctOrder === idx + 1;
+    });
+
+    if (isCorrect) {
+      setDrainWon(true);
+      setDrainFeedback('Brilliant engineering! Every house—rich or modest—connected smoothly into Mohenjo-daro’s brick sewer grid!');
+      onComplete('drainage');
+    } else {
+      setDrainFeedback('Not quite! Hint: Start by drawing clean water from a neighborhood well, then trace where the water goes next.');
+    }
+  };
+
+  return (
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="drain-title">
+      <div className="modal-card minigame-modal">
+        <div className="modal-header">
+          <div>
+            <span className="category-pill">Indus Civil Engineering</span>
+            <h2 id="drain-title" className="modal-title">
+              💧 Water & Street Drainage Blueprint
+            </h2>
+          </div>
+          <button type="button" className="icon-close-btn" onClick={onClose} aria-label="Close challenge">
+            ✕
+          </button>
+        </div>
+
+        <div className="minigame-body">
+          <p className="minigame-intro">
+            Kavi wants to see if a modern traveler understands Mohenjo-daro’s 4,200-year-old indoor plumbing! Click the
+            4 engineering steps in order from <strong>Step 1 → Step 4</strong>.
+          </p>
+
+          {drainWon ? (
+            <div className="victory-banner">
+              <h3>💧 Civic Water Engineer Badge Unlocked!</h3>
+              <p>
+                You mapped the complete flow: <strong>Brick Well → Paved Bathing Platform → Wall Chute → Covered Street Drain!</strong>{' '}
+                Best of all, even the smallest working-class house was connected to this clean-water system.
+              </p>
+              <p className="source-cite">Source: Jansen (1993), pp. 36, 46; Green (2017), p. 209</p>
+            </div>
+          ) : (
+            <>
+              <div className="drain-step-list">
+                {shuffledSteps.map((step) => {
+                  const pos = chosenOrder.indexOf(step.id);
+                  const cleanTitle = step.label.replace(/^\d+\.\s*/, '');
+                  return (
+                    <button
+                      key={step.id}
+                      type="button"
+                      className={pos >= 0 ? 'drain-step-btn drain-step-selected' : 'drain-step-btn'}
+                      onClick={() => handleToggleDrainStep(step.id)}
+                    >
+                      <span className="drain-order-badge">{pos >= 0 ? `#${pos + 1}` : '+'}</span>
+                      <div className="drain-step-text">
+                        <strong>{cleanTitle}</strong>
+                        <span>{step.description}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {drainFeedback && <div className="minigame-feedback">{drainFeedback}</div>}
+
+              <div className="modal-actions">
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => {
+                    setChosenOrder([]);
+                    setDrainFeedback('');
+                  }}
+                >
+                  Reset Order
+                </button>
+                <button type="button" className="btn-primary" onClick={handleCheckDrainage}>
+                  Test Water Flow
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
