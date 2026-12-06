@@ -1,4 +1,4 @@
-import { GameProgress, ZoneId } from '../types';
+import { ChatLogEntry, GameProgress, ZoneId } from '../types';
 
 const STORAGE_KEY = 'chrono_mohenjo_daro_progress_v1';
 
@@ -19,6 +19,7 @@ export function createInitialProgress(travelerName = 'Time Traveler'): GameProgr
     visitedZones: ['river-docks'],
     talkedNpcIds: [],
     askedChoiceIds: [],
+    npcChatLogs: {},
     discoveredHotspotIds: [],
     completedMiniGames: [],
     solvedEvidenceIds: [],
@@ -33,6 +34,54 @@ export function sanitizeTravelerName(raw: string): string {
 
 function isStringArray(val: unknown): val is string[] {
   return Array.isArray(val) && val.every((item) => typeof item === 'string' && item.length <= 64);
+}
+
+function sanitizeChatLogs(raw: unknown): Record<string, ChatLogEntry[]> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const result: Record<string, ChatLogEntry[]> = {};
+  for (const [npcId, list] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof npcId !== 'string' || npcId.length > 48 || !Array.isArray(list)) continue;
+    const validEntries: ChatLogEntry[] = [];
+    for (const item of list.slice(-40)) {
+      if (!item || typeof item !== 'object') continue;
+      const e = item as Record<string, unknown>;
+      if (typeof e.id !== 'string' || typeof e.question !== 'string' || typeof e.reply !== 'string') {
+        continue;
+      }
+      const entry: ChatLogEntry = {
+        id: e.id.slice(0, 80),
+        question: e.question.slice(0, 240),
+        reply: e.reply.slice(0, 1200),
+      };
+      if (typeof e.modernReaction === 'string') entry.modernReaction = e.modernReaction.slice(0, 300);
+      if (typeof e.archaeologistNote === 'string') entry.archaeologistNote = e.archaeologistNote.slice(0, 600);
+      if (typeof e.sourceCitation === 'string') entry.sourceCitation = e.sourceCitation.slice(0, 180);
+      if (typeof e.unlocksConcept === 'string') entry.unlocksConcept = e.unlocksConcept.slice(0, 120);
+      if (e.triggersMiniGame === 'weights' || e.triggersMiniGame === 'drainage' || e.triggersMiniGame === 'farming') {
+        entry.triggersMiniGame = e.triggersMiniGame;
+      }
+      if (e.artifactPhoto && typeof e.artifactPhoto === 'object') {
+        const p = e.artifactPhoto as Record<string, unknown>;
+        if (
+          typeof p.src === 'string' &&
+          p.src.startsWith('/images/') &&
+          typeof p.alt === 'string' &&
+          typeof p.caption === 'string'
+        ) {
+          entry.artifactPhoto = {
+            src: p.src.slice(0, 120),
+            alt: p.alt.slice(0, 240),
+            caption: p.caption.slice(0, 300),
+          };
+        }
+      }
+      validEntries.push(entry);
+    }
+    if (validEntries.length > 0) {
+      result[npcId] = validEntries;
+    }
+  }
+  return result;
 }
 
 export function loadProgress(): GameProgress | null {
@@ -64,6 +113,7 @@ export function loadProgress(): GameProgress | null {
       visitedZones: visitedZones.length > 0 ? visitedZones : ['river-docks'],
       talkedNpcIds: isStringArray(obj.talkedNpcIds) ? obj.talkedNpcIds : [],
       askedChoiceIds: isStringArray(obj.askedChoiceIds) ? obj.askedChoiceIds : [],
+      npcChatLogs: sanitizeChatLogs(obj.npcChatLogs),
       discoveredHotspotIds: isStringArray(obj.discoveredHotspotIds) ? obj.discoveredHotspotIds : [],
       completedMiniGames,
       solvedEvidenceIds: isStringArray(obj.solvedEvidenceIds) ? obj.solvedEvidenceIds : [],

@@ -165,12 +165,25 @@ export interface EvidenceStatement {
   sourceCitation: string;
 }
 
+export interface ChatLogEntry {
+  id: string;
+  question: string;
+  reply: string;
+  modernReaction?: string;
+  archaeologistNote?: string;
+  sourceCitation?: string;
+  unlocksConcept?: string;
+  triggersMiniGame?: 'weights' | 'drainage' | 'farming';
+  artifactPhoto?: ArtifactPhoto;
+}
+
 export interface GameProgress {
   travelerName: string;
   currentZone: ZoneId;
   visitedZones: ZoneId[];
   talkedNpcIds: string[];
   askedChoiceIds: string[];
+  npcChatLogs: Record<string, ChatLogEntry[]>;
   discoveredHotspotIds: string[];
   completedMiniGames: ('weights' | 'drainage' | 'farming')[];
   solvedEvidenceIds: string[];

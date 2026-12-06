@@ -9,7 +9,7 @@ import { ChronoMapModal } from './components/ChronoMapModal';
 import { CityMiniMap } from './components/CityMiniMap';
 import { FieldJournalModal } from './components/FieldJournalModal';
 import { EvidenceReportModal } from './components/EvidenceReportModal';
-import { DialogueChoice, GameProgress, Hotspot, NpcCharacter, ZoneId } from './types';
+import { ChatLogEntry, DialogueChoice, GameProgress, Hotspot, NpcCharacter, ZoneId } from './types';
 import {
   clearProgress,
   createInitialProgress,
@@ -186,6 +186,23 @@ export const App: React.FC = () => {
         : [...prev.askedChoiceIds, choice.id],
     }));
   };
+
+  const handleLogNpcChat = useCallback((npcId: string, entry: ChatLogEntry) => {
+    setProgress((prev) => {
+      const existing = prev.npcChatLogs[npcId] ?? [];
+      const alreadyLoggedSameQuestion = existing.some(
+        (item) => item.question === entry.question && item.reply === entry.reply
+      );
+      const nextLogs = alreadyLoggedSameQuestion ? existing : [...existing, entry].slice(-40);
+      return {
+        ...prev,
+        npcChatLogs: {
+          ...prev.npcChatLogs,
+          [npcId]: nextLogs,
+        },
+      };
+    });
+  }, []);
 
   const handleCompleteMiniGame = (game: 'weights' | 'drainage' | 'farming') => {
     setProgress((prev) => ({
@@ -565,7 +582,9 @@ export const App: React.FC = () => {
         <DialogueModal
           npc={activeModal.npc}
           askedChoiceIds={progress.askedChoiceIds}
+          chatHistory={progress.npcChatLogs[activeModal.npc.id] ?? []}
           onAskChoice={handleAskChoice}
+          onLogChat={handleLogNpcChat}
           onStartMiniGame={(game) => setActiveModal({ type: 'minigame', game })}
           onClose={() => setActiveModal({ type: 'none' })}
         />
@@ -602,6 +621,8 @@ export const App: React.FC = () => {
       {activeModal.type === 'journal' && (
         <FieldJournalModal
           talkedNpcIds={progress.talkedNpcIds}
+          askedChoiceIds={progress.askedChoiceIds}
+          npcChatLogs={progress.npcChatLogs}
           discoveredHotspotIds={progress.discoveredHotspotIds}
           completedMiniGames={progress.completedMiniGames}
           onClose={() => setActiveModal({ type: 'none' })}

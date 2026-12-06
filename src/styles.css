@@ -1616,6 +1616,117 @@ button {
   gap: 10px;
 }
 
+.journal-citizens-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.journal-citizen-card {
+  gap: 10px;
+}
+
+.journal-npc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.journal-chat-toggle {
+  background: #f0dfc2;
+  border: 1.5px solid #c9a77a;
+  color: #4a2a16;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.journal-chat-toggle:hover {
+  background: #e6cca2;
+}
+
+.journal-chat-empty {
+  font-size: 0.84rem;
+  font-style: italic;
+  color: #6b523e;
+  background: #f6ecdb;
+  padding: 8px 11px;
+  border-radius: 8px;
+}
+
+.journal-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f7efe0;
+  border: 1.5px solid #dcc49e;
+  border-radius: 10px;
+  padding: 12px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.journal-chat-heading {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--indus-teal-dark);
+}
+
+.journal-chat-exchange {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px dashed #d4b892;
+}
+
+.journal-chat-exchange:first-of-type {
+  padding-top: 0;
+  border-top: none;
+}
+
+.journal-chat-q {
+  background: #e1f3f8;
+  border-left: 3px solid var(--indus-teal);
+  padding: 6px 10px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.86rem;
+  color: #163d4a;
+}
+
+.journal-chat-a {
+  background: #fffdf8;
+  border-left: 3px solid var(--terracotta);
+  padding: 7px 10px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #2f2017;
+}
+
+.journal-chat-concept {
+  align-self: flex-start;
+  background: #fef3c7;
+  border: 1px solid #e6b84d;
+  color: #7a4c0b;
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.journal-chat-note {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #553f2f;
+  padding-left: 6px;
+}
+
 .sources-panel {
   display: flex;
   flex-direction: column;

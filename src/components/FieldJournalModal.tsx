@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { HOTSPOTS } from '../data/worldData';
 import { NPCS } from '../data/npcs';
+import { ChatLogEntry } from '../types';
 import { NpcPortrait } from './NpcPortrait';
 
 interface FieldJournalModalProps {
   talkedNpcIds: string[];
+  askedChoiceIds: string[];
+  npcChatLogs: Record<string, ChatLogEntry[]>;
   discoveredHotspotIds: string[];
   completedMiniGames: ('weights' | 'drainage' | 'farming')[];
   onClose: () => void;
@@ -14,11 +17,18 @@ type JournalTab = 'citizens' | 'discoveries' | 'vocab' | 'sources';
 
 export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
   talkedNpcIds,
+  askedChoiceIds,
+  npcChatLogs,
   discoveredHotspotIds,
   completedMiniGames,
   onClose,
 }) => {
   const [tab, setTab] = useState<JournalTab>('citizens');
+  const [collapsedIds, setCollapsedIds] = useState<Record<string, boolean>>({});
+
+  const toggleNpcChat = (npcId: string) => {
+    setCollapsedIds((prev) => ({ ...prev, [npcId]: !prev[npcId] }));
+  };
 
   const vocabItems = HOTSPOTS.filter((h) => h.vocabTerm).map((h) => ({
     id: h.id,
@@ -51,7 +61,7 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
             className={tab === 'citizens' ? 'tab-btn tab-btn-active' : 'tab-btn'}
             onClick={() => setTab('citizens')}
           >
-            Citizens ({talkedNpcIds.length}/{NPCS.length})
+            Citizens &amp; Chats ({talkedNpcIds.length}/{NPCS.length})
           </button>
           <button
             type="button"
@@ -84,23 +94,86 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
 
         <div className="journal-content">
           {tab === 'citizens' && (
-            <div className="journal-grid">
+            <div className="journal-citizens-list">
               {NPCS.map((npc) => {
                 const met = talkedNpcIds.includes(npc.id);
+                const savedLogs = npcChatLogs[npc.id] ?? [];
+                const logs: ChatLogEntry[] =
+                  savedLogs.length > 0
+                    ? savedLogs
+                    : npc.choices
+                        .filter((c) => askedChoiceIds.includes(c.id))
+                        .map((c) => ({
+                          id: c.id,
+                          question: c.playerPrompt,
+                          reply: c.npcReply,
+                          modernReaction: c.modernReaction,
+                          archaeologistNote: c.archaeologistNote,
+                          sourceCitation: c.sourceCitation,
+                          unlocksConcept: c.unlocksConcept,
+                        }));
+                const isExpanded = !collapsedIds[npc.id];
+
                 return (
-                  <div key={npc.id} className={met ? 'journal-card' : 'journal-card journal-card-locked'}>
-                    <div className="journal-npc-row">
-                      <NpcPortrait npc={npc} size="sm" />
-                      <div>
-                        <span className="class-pill">{npc.socialClass}</span>
-                        <h3>{met ? `${npc.name} — ${npc.title}` : 'Unmet Citizen'}</h3>
+                  <div key={npc.id} className={met ? 'journal-card journal-citizen-card' : 'journal-card journal-card-locked'}>
+                    <div className="journal-npc-header">
+                      <div className="journal-npc-row">
+                        <NpcPortrait npc={npc} size="sm" />
+                        <div>
+                          <span className="class-pill">{npc.socialClass}</span>
+                          <h3>{met ? `${npc.name} — ${npc.title}` : 'Unmet Citizen'}</h3>
+                        </div>
                       </div>
+                      {met && logs.length > 0 && (
+                        <button
+                          type="button"
+                          className="journal-chat-toggle"
+                          onClick={() => toggleNpcChat(npc.id)}
+                          aria-expanded={isExpanded}
+                        >
+                          {isExpanded ? `▾ Hide Chat (${logs.length})` : `▸ Show Chat (${logs.length})`}
+                        </button>
+                      )}
                     </div>
+
                     <p>
                       {met
                         ? npc.classPerspective
                         : 'Walk through Mohenjo-daro to find and interview this citizen about their social role!'}
                     </p>
+
+                    {met && logs.length === 0 && (
+                      <div className="journal-chat-empty">
+                        Met {npc.name}! Ask them a question next time you visit to record your interview here.
+                      </div>
+                    )}
+
+                    {met && logs.length > 0 && isExpanded && (
+                      <div className="journal-chat-log" aria-label={`Recorded conversation with ${npc.name}`}>
+                        <div className="journal-chat-heading">💬 Recorded Interview Transcript</div>
+                        {logs.map((entry) => (
+                          <div key={entry.id} className="journal-chat-exchange">
+                            <div className="journal-chat-q">
+                              <strong>You:</strong> {entry.question}
+                            </div>
+                            <div className="journal-chat-a">
+                              <strong>{npc.name}:</strong> {entry.reply}
+                            </div>
+                            {entry.unlocksConcept && (
+                              <div className="journal-chat-concept">★ {entry.unlocksConcept}</div>
+                            )}
+                            {entry.archaeologistNote && (
+                              <div className="journal-chat-note">
+                                <strong>Source Note:</strong> {entry.archaeologistNote}
+                                {entry.sourceCitation && (
+                                  <span className="source-cite"> [{entry.sourceCitation}]</span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 );
               })}

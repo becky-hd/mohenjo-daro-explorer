@@ -1,53 +1,41 @@
 import React, { useState } from 'react';
-import { ArtifactPhoto, DialogueChoice, NpcCharacter } from '../types';
+import { ChatLogEntry, DialogueChoice, NpcCharacter } from '../types';
 import { NpcPortrait } from './NpcPortrait';
 
 interface DialogueModalProps {
   npc: NpcCharacter;
   askedChoiceIds: string[];
+  chatHistory: ChatLogEntry[];
   onAskChoice: (choice: DialogueChoice) => void;
+  onLogChat: (npcId: string, entry: ChatLogEntry) => void;
   onStartMiniGame: (game: 'weights' | 'drainage' | 'farming') => void;
   onClose: () => void;
-}
-
-interface ChatEntry {
-  id: string;
-  question: string;
-  reply: string;
-  modernReaction?: string;
-  archaeologistNote?: string;
-  sourceCitation?: string;
-  unlocksConcept?: string;
-  triggersMiniGame?: 'weights' | 'drainage' | 'farming';
-  artifactPhoto?: ArtifactPhoto;
 }
 
 export const DialogueModal: React.FC<DialogueModalProps> = ({
   npc,
   askedChoiceIds,
+  chatHistory,
   onAskChoice,
+  onLogChat,
   onStartMiniGame,
   onClose,
 }) => {
-  const [entries, setEntries] = useState<ChatEntry[]>([]);
   const [customQuestion, setCustomQuestion] = useState('');
 
   const handleSelectChoice = (choice: DialogueChoice) => {
     onAskChoice(choice);
-    setEntries((prev) => [
-      ...prev,
-      {
-        id: `${choice.id}-${prev.length}`,
-        question: choice.playerPrompt,
-        reply: choice.npcReply,
-        modernReaction: choice.modernReaction,
-        archaeologistNote: choice.archaeologistNote,
-        sourceCitation: choice.sourceCitation,
-        unlocksConcept: choice.unlocksConcept,
-        triggersMiniGame: choice.triggersMiniGame,
-        artifactPhoto: choice.artifactPhoto,
-      },
-    ]);
+    onLogChat(npc.id, {
+      id: `${choice.id}-${Date.now()}`,
+      question: choice.playerPrompt,
+      reply: choice.npcReply,
+      modernReaction: choice.modernReaction,
+      archaeologistNote: choice.archaeologistNote,
+      sourceCitation: choice.sourceCitation,
+      unlocksConcept: choice.unlocksConcept,
+      triggersMiniGame: choice.triggersMiniGame,
+      artifactPhoto: choice.artifactPhoto,
+    });
   };
 
   const handleAskCustom = (e: React.FormEvent) => {
@@ -61,25 +49,19 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
     );
 
     if (matched) {
-      setEntries((prev) => [
-        ...prev,
-        {
-          id: `custom-${prev.length}`,
-          question: trimmed,
-          reply: matched.npcReply,
-          archaeologistNote: matched.archaeologistNote,
-          sourceCitation: matched.sourceCitation,
-        },
-      ]);
+      onLogChat(npc.id, {
+        id: `custom-${Date.now()}`,
+        question: trimmed,
+        reply: matched.npcReply,
+        archaeologistNote: matched.archaeologistNote,
+        sourceCitation: matched.sourceCitation,
+      });
     } else {
-      setEntries((prev) => [
-        ...prev,
-        {
-          id: `custom-${prev.length}`,
-          question: trimmed,
-          reply: npc.fallbackReply,
-        },
-      ]);
+      onLogChat(npc.id, {
+        id: `custom-${Date.now()}`,
+        question: trimmed,
+        reply: npc.fallbackReply,
+      });
     }
     setCustomQuestion('');
   };
@@ -110,8 +92,8 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
             <p>{npc.greeting}</p>
           </div>
 
-          {/* Conversation History */}
-          {entries.map((entry) => (
+          {/* Conversation History (saved to Field Journal) */}
+          {chatHistory.map((entry) => (
             <div key={entry.id} className="chat-exchange">
               <div className="chat-bubble player-bubble">
                 <div className="bubble-speaker">You (Modern Traveler)</div>
@@ -168,7 +150,7 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
         </div>
 
         <div className="dialogue-footer">
-          <div className="topic-prompt-label">Ask {npc.name} a question:</div>
+          <div className="topic-prompt-label">Ask {npc.name} a question (saved automatically to your Field Journal):</div>
           <div className="choice-grid">
             {npc.choices.map((choice) => {
               const asked = askedChoiceIds.includes(choice.id);
