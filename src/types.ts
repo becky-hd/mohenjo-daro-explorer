@@ -145,6 +145,7 @@ export interface CityZone {
   streetColor: string;
   ambientHint: string;
   arrivalBanner: string;
+  scenePhoto: ArtifactPhoto;
   mapCoords: { x: number; y: number };
   defaultSpawn: { x: number; y: number };
   obstacles: RectObstacle[];

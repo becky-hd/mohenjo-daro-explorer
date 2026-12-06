@@ -31,6 +31,7 @@ type ActiveModal =
   | { type: 'hotspot'; hotspot: Hotspot; isFirst: boolean }
   | { type: 'minigame'; game: 'weights' | 'drainage' }
   | { type: 'map' }
+  | { type: 'scene-photo' }
   | { type: 'journal' }
   | { type: 'report' }
   | { type: 'citadel-3d'; model: Citadel3DModelSpec }
@@ -298,6 +299,13 @@ export const App: React.FC = () => {
             <button
               type="button"
               className="hud-btn"
+              onClick={() => setActiveModal({ type: 'scene-photo' })}
+            >
+              📷 Scene Photo
+            </button>
+            <button
+              type="button"
+              className="hud-btn"
               onClick={() => setActiveModal({ type: 'map' })}
             >
               🗺️ Chrono-Map
@@ -542,6 +550,61 @@ export const App: React.FC = () => {
           initialModel={activeModal.model}
           onClose={() => setActiveModal({ type: 'none' })}
         />
+      )}
+
+      {activeModal.type === 'scene-photo' && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="scene-photo-title"
+          onClick={() => setActiveModal({ type: 'none' })}
+        >
+          <div className="modal-card scene-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <div className="hotspot-badges">
+                  <span className="category-pill">{currentZone.areaCode}</span>
+                  <span className="new-discovery-pill">{currentZone.elevationLabel}</span>
+                </div>
+                <h2 id="scene-photo-title" className="modal-title">
+                  {currentZone.name} — In Its Prime
+                </h2>
+                <p className="npc-perspective">{currentZone.ancientSubtitle}</p>
+              </div>
+              <button
+                type="button"
+                className="icon-close-btn"
+                onClick={() => setActiveModal({ type: 'none' })}
+                aria-label="Close location photo"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="scene-modal-body">
+              <figure className="scene-hero-figure">
+                <img
+                  src={currentZone.scenePhoto.src}
+                  alt={currentZone.scenePhoto.alt}
+                  className="scene-hero-img"
+                />
+                <figcaption className="scene-hero-caption">
+                  {currentZone.scenePhoto.caption}
+                </figcaption>
+              </figure>
+              <p className="scene-ambient-hint">💡 {currentZone.ambientHint}</p>
+            </div>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setActiveModal({ type: 'none' })}
+              >
+                Back to Exploring
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {activeModal.type === 'confirm-reset' && (

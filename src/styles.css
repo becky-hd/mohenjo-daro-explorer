@@ -883,6 +883,14 @@ button {
   gap: 12px;
 }
 
+.hotspot-gallery-single {
+  grid-template-columns: 1fr;
+}
+
+.hotspot-gallery-single .gallery-img {
+  height: 270px;
+}
+
 .gallery-figure {
   margin: 0;
   background: #fffdf8;
@@ -1290,10 +1298,64 @@ button {
   background: #fffdf8;
   border: 2px solid #d4b892;
   border-radius: 12px;
-  padding: 11px 13px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
+}
+
+.district-card-thumb {
+  width: 100%;
+  height: 98px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #d5ba94;
+}
+
+.scene-modal {
+  max-width: 820px;
+}
+
+.scene-modal-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scene-hero-figure {
+  margin: 0;
+  background: #fffdf8;
+  border: 2px solid #cfa976;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.scene-hero-img {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.scene-hero-caption {
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3f2d21;
+  background: #f8efdf;
+}
+
+.scene-ambient-hint {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #e6f5f8;
+  border: 1.5px solid #96cdd9;
+  color: #164957;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .district-card:hover {

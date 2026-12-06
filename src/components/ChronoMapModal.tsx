@@ -156,6 +156,12 @@ export const ChronoMapModal: React.FC<ChronoMapModalProps> = ({
                   className={isHere ? 'district-card district-card-active' : 'district-card'}
                   onClick={() => onFastTravel(zId)}
                 >
+                  <img
+                    src={z.scenePhoto.src}
+                    alt={z.scenePhoto.alt}
+                    className="district-card-thumb"
+                    loading="lazy"
+                  />
                   <div className="district-card-top">
                     <strong>{z.name}</strong>
                     <span className="district-elev">{z.areaCode}</span>

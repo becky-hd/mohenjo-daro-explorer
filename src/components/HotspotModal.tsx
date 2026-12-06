@@ -34,7 +34,13 @@ export const HotspotModal: React.FC<HotspotModalProps> = ({
 
         <div className="hotspot-body">
           {hotspot.gallery && hotspot.gallery.length > 0 && (
-            <div className="hotspot-gallery">
+            <div
+              className={
+                hotspot.gallery.length === 1
+                  ? 'hotspot-gallery hotspot-gallery-single'
+                  : 'hotspot-gallery'
+              }
+            >
               {hotspot.gallery.map((photo) => (
                 <figure key={photo.src} className="gallery-figure">
                   <button

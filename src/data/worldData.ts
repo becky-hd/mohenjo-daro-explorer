@@ -14,6 +14,11 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     streetColor: '#D6B98B',
     ambientHint: 'Talk to Naru by the riverboats or inspect the mud-brick flood wall before heading west into the city!',
     arrivalBanner: 'You step out of the Chrono-Portal onto the bustling banks of the Indus River. Tall baked-brick walls tower 10 meters high to the west!',
+    scenePhoto: {
+      src: '/images/indus-river-docks.jpg',
+      alt: 'Golden-hour reconstruction of Mohenjo-daro Eastern Docks on the Indus River with high-prowed sailboats, bullock carts, and the elevated baked-brick city behind a 10-meter retaining wall',
+      caption: 'Indus Riverbank & Eastern Docks (c. 2200 BCE) — High-prowed riverboats linked Mohenjo-daro to Harappa and 1,000+ settlements across 1 million sq. km.',
+    },
     mapCoords: { x: 84, y: 54 },
     defaultSpawn: { x: 470, y: 310 },
     obstacles: [
@@ -144,6 +149,11 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     streetColor: '#D8BE94',
     ambientHint: 'Explore Block 6A’s street bench and Block 8A’s overhanging hostel—and chat with Sira the Public Scribe!',
     arrivalBanner: 'Welcome to Mohenjo-daro’s busiest intersection! Straight north–south First Street meets Central Street right beside Blocks 6A and 8A.',
+    scenePhoto: {
+      src: '/images/blocks-6a-8a-street.jpg',
+      alt: 'Golden-hour street view of First Street and Central Street in Area DK-G South showing Block 6A public street bench on the right and Block 8A overhanging two-storey hostel with lane well on the left',
+      caption: 'First Street & Central Street Crossroads (Blocks 6A & 8A) — Permeable small public buildings with a street bench and lane-accessible well uniting different social groups (Green 2017).',
+    },
     mapCoords: { x: 58, y: 42 },
     defaultSpawn: { x: 470, y: 300 },
     obstacles: [
@@ -287,6 +297,11 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     streetColor: '#D4B789',
     ambientHint: 'Inspect the twin vitrified kilns in Room 33 and the brick stockpiles, then chat with Master Artificer Taran!',
     arrivalBanner: 'Warm woodsmoke drifts from Room 33! Deep inside a quiet lane sits Block 1—once a massive courtyard complex, now buzzing with master craftspeople.',
+    scenePhoto: {
+      src: '/images/block1-twin-kilns.jpg',
+      alt: 'Inside Room 33 of Block 1 showing two deep circular brick-paved kilns glowing with charcoal fire, turquoise faience beads in a crucible, a seal artisan at work, and stacked recycled bricks outside',
+      caption: 'Block 1 Kiln Workshop (Room 33) — Twin brick-paved pyrotechnical kilns with vitrified clay linings and crucible ledges, plus stockpiles of recycled bricks in the courtyard (Green 2017).',
+    },
     mapCoords: { x: 58, y: 74 },
     defaultSpawn: { x: 470, y: 110 },
     obstacles: [
@@ -394,6 +409,11 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     streetColor: '#D6BC91',
     ambientHint: 'Meet BOTH Meera (wealthy courtyard elder) and Kavi (working-class mason) to compare daily life across social classes!',
     arrivalBanner: 'Covered baked-brick drains hum beneath your sneakers! Here in Area HR, grand two-storey homes sit right across the lane from modest artisans’ houses.',
+    scenePhoto: {
+      src: '/images/hr-courtyard-drains.jpg',
+      alt: 'Sunlit Area HR residential brick lane showing a grand two-storey courtyard house opposite a modest artisan home, a cylindrical brick well, and a covered baked-brick street drain',
+      caption: 'Area HR Courtyard Quarter — Grand two-storey homes and modest working-class houses shared the same paved lanes, neighborhood wells, and covered brick drains (Jansen 1993).',
+    },
     mapCoords: { x: 42, y: 58 },
     defaultSpawn: { x: 470, y: 295 },
     obstacles: [
@@ -515,6 +535,11 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     streetColor: '#E1CBA4',
     ambientHint: 'Walk around the shimmering 160-cubic-meter Great Bath and talk with Dara, the Citadel Civic Elder!',
     arrivalBanner: 'You climb the ramp to the Western Citadel, 12 meters above the Indus plains! Click any Citadel building with a 🧊 3D badge to inspect a rotatable 3D reconstruction of it in its prime!',
+    scenePhoto: {
+      src: '/images/citadel-great-bath.jpg',
+      alt: 'Golden-hour reconstruction of Mohenjo-daro Great Bath atop the Western Citadel showing the turquoise baked-brick pool, staircases, colonnaded verandas, and Lower City extending toward the Indus River',
+      caption: 'The Great Bath on the Western Citadel (+12m) — Unique 160-cubic-meter watertight brick tank framed by shaded colonnaded verandas overlooking the entire Lower City (Jansen 1993).',
+    },
     mapCoords: { x: 18, y: 38 },
     defaultSpawn: { x: 790, y: 295 },
     obstacles: [
@@ -618,6 +643,11 @@ export const CITY_ZONES: Record<ZoneId, CityZone> = {
     streetColor: '#DFC79E',
     ambientHint: 'Meet Zaya, an envoy visiting from Harappa, inspect the chert stone weights, and test your trading skills!',
     arrivalBanner: 'Twenty brick piers cast cool shadows across the Pillared Assembly Hall. Click any Citadel building to explore its 3D prime reconstruction, or meet Zaya by the weighing terrace!',
+    scenePhoto: {
+      src: '/images/citadel-pillared-hall.jpg',
+      alt: 'Sunlit interior reconstruction of the Pillared Assembly Hall in Area L with symmetrical baked-brick piers, timber ceiling beams, and diverse elders and merchants meeting peacefully',
+      caption: 'Pillared Assembly Hall (Area L, Western Citadel) — Symmetrical brick piers and timber rafters sheltered peaceful civic councils and inter-city trade negotiations without a king’s throne.',
+    },
     mapCoords: { x: 18, y: 68 },
     defaultSpawn: { x: 435, y: 115 },
     obstacles: [
@@ -717,6 +747,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Why did builders place Mohenjo-daro right next to a flooding river? For fast water transport! A bullock cart barely crawled 20 km a day on muddy plains—making the 660 km round trip to Harappa take 66 days. By riverboat, traders linked over 1,000 settlements across 1 million square kilometers!',
     modernComparison:
       'Think of the Indus River like a Bronze Age interstate highway—moving heavy cargo way faster than bumpy dirt roads.',
+    gallery: [
+      {
+        src: '/images/indus-river-docks.jpg',
+        alt: 'High-prowed Harappan wooden sailboats moored at brick jetties along the Indus River with bullock carts and the elevated city behind',
+        caption: 'Indus Riverbank & Eastern Docks — Riverboats transported cargo across 1 million sq. km far faster than 20 km/day bullock carts (Jansen 1993, p. 47).',
+      },
+    ],
     vocabTerm: {
       word: 'Alluvial Plain',
       definition: 'Flat, fertile land made of silt and mud deposited over centuries by a flooding river.',
@@ -736,6 +773,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Mohenjo-daro wasn’t built on flat ground—it stood on a gigantic "complex puzzle" of artificial mud-brick foundation platforms! Massive retaining walls (bunds) lifted the Lower City 9–10 meters and the Citadel 10–12 meters above the ancient plain, safely above the heaviest Indus floods.',
     modernComparison:
       'Imagine lifting an entire city of 40,000 people onto a man-made platform as tall as a 3-story school building!',
+    gallery: [
+      {
+        src: '/images/mudbrick-bund-wall.jpg',
+        alt: 'Monumental 10-to-12-meter-tall sloping baked-brick and mud-brick retaining wall rising above the flat Indus alluvial plain with a stepped ramp',
+        caption: '10-to-12-Meter Mud-Brick Bund & Ramp — Artificial foundation platforms protected Mohenjo-daro from even the heaviest annual Indus floods (Jansen 1993, Figs. 12–13).',
+      },
+    ],
     vocabTerm: {
       word: 'Bund (Retaining Wall)',
       definition: 'A huge embankment or retaining wall holding packed earth and mud-brick fill to elevate city buildings above floodwaters.',
@@ -755,6 +799,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Archaeologist Ernest Mackay noticed this thick-walled building (1.35 m north wall) wasn’t a house—it had no private courtyard or kitchen hearth, plus a street-facing bench on its southeast corner! People from different neighborhoods could sit, wait, and meet public scribes or clerks.',
     modernComparison:
       'Like a neighborhood community center and post office combined right on Main Street, welcoming everyone instead of locking people out.',
+    gallery: [
+      {
+        src: '/images/blocks-6a-8a-street.jpg',
+        alt: 'Street-level reconstruction of Block 6A external public brick bench with townspeople conversing and Block 8A hostel across the lane',
+        caption: 'Block 6A Southeast Public Bench — Built right onto the street corner so people from multiple groups could gather and wait for public clerks (Green 2017, pp. 213–216).',
+      },
+    ],
     vocabTerm: {
       word: 'Permeability',
       definition: 'How open and accessible a building is from public streets via doorways and thresholds. Public buildings have high permeability!',
@@ -774,6 +825,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Across a narrow lane from Block 6A stood Block 8A, with a 1.5-meter-thick northern wall and strong interior buttresses that likely supported an upper storey overhanging Central Street. In later phases, builders even walled off its well from inside and opened a new doorway straight to the public lane so passersby could draw water!',
     modernComparison:
       'A combination travelers’ inn, storage hall, and public drinking fountain—showing the city became even MORE open and public over time.',
+    gallery: [
+      {
+        src: '/images/blocks-6a-8a-street.jpg',
+        alt: 'Block 8A overhanging two-storey baked-brick hostel with a cylindrical brick well opened directly onto the public lane',
+        caption: 'Block 8A Hostel & Public Lane Well — Buttresses supported an overhanging second storey while the well opened directly to passersby (Green 2017, Figs. 6–9).',
+      },
+    ],
     vocabTerm: {
       word: 'Collective Action',
       definition: 'When many different families, neighborhoods, and guilds coordinate together to build and maintain shared public services.',
@@ -824,6 +882,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Inside the southern wing of Block 1, excavators found two remarkable brick-paved kilns over 4 feet deep with mud-lined walls melted into glass (vitrified) from intense heat! Each kiln had a 4-inch circular inner ledge to hold crucibles or glazing grates, fueled by wood or charcoal.',
     modernComparison:
       'This was a high-tech Bronze Age chemistry lab—creating gleaming glazed faience ornaments, copper tools, and carved steatite!',
+    gallery: [
+      {
+        src: '/images/block1-twin-kilns.jpg',
+        alt: 'Twin deep brick-paved kilns in Room 33 with glowing embers, inner brick ledge supporting a crucible of turquoise faience beads, and artisan working nearby',
+        caption: 'Room 33 Twin Pyrotechnical Kilns — 4 ft 3 in deep brick-paved pits with vitrified clay linings and 4-inch inner crucible ledges (Mackay 1938; Green 2017, p. 212).',
+      },
+    ],
     vocabTerm: {
       word: 'Communities of Practice',
       definition: 'Independent workshops of skilled craftspeople who shared techniques across the city to create remarkably standardized goods.',
@@ -843,6 +908,13 @@ export const HOTSPOTS: Hotspot[] = [
       'GIS mapping of DK-G South shows something surprising: Block 1 used to be a huge, thick-walled mansion ("palace"), but later residents took much of it apart into neat stockpiles of reusable bricks! Over time, Mohenjo-daro shifted away from giant private compounds toward smaller homes and shared street-corner public buildings.',
     modernComparison:
       'Cities evolve! Just like modern towns replace huge old factories with apartments and community centers, Mohenjo-daro’s architecture changed as society changed.',
+    gallery: [
+      {
+        src: '/images/block1-twin-kilns.jpg',
+        alt: 'Neatly stacked recycled baked bricks visible in the sunlit courtyard outside Block 1 Room 33',
+        caption: 'Recycled Brick Stockpiles — Outside Room 33’s doorway, dismantled walls of earlier giant complexes became neat brick stockpiles for newer smaller homes (Green 2017, Fig. 5).',
+      },
+    ],
     sourceCitation: 'Green (2017), pp. 211–214, Figs. 3–5',
   },
   {
@@ -858,6 +930,18 @@ export const HOTSPOTS: Hotspot[] = [
       'Almost every single house in Mohenjo-daro—even the smallest working-class home—had a paved bathing platform connected by a brick chute to a covered street drain or soak pit! Keeping these interconnected neighborhood drains clean required ongoing community cooperation.',
     modernComparison:
       'While most Bronze Age cities tossed waste into muddy alleys, Mohenjo-daro had city-wide indoor plumbing and underground sewers 4,200 years ago!',
+    gallery: [
+      {
+        src: '/images/hr-indoor-bath-drain.jpg',
+        alt: 'Close-up of a sloped baked-brick indoor bathing platform draining through a terracotta wall chute into a covered street sewer',
+        caption: 'Indoor Bathing Platform & Wall Chute — Even the smallest home drained cleanly into covered baked-brick street channels (Jansen 1993, p. 46).',
+      },
+      {
+        src: '/images/hr-courtyard-drains.jpg',
+        alt: 'Area HR paved brick street with a covered baked-brick drainage channel and removable inspection slabs',
+        caption: 'Area HR Street Drain — Removable brick slabs let maintenance crews like Kavi keep the whole neighborhood’s drains flowing cleanly.',
+      },
+    ],
     sourceCitation: 'Jansen (1993), pp. 36, 41, 46; Green (2017), pp. 209–210',
   },
   {
@@ -873,6 +957,13 @@ export const HOTSPOTS: Hotspot[] = [
       'More than 700 deep cylindrical wells built of specially shaped baked bricks supplied clean groundwater right inside Mohenjo-daro’s neighborhoods. Some large houses had private wells, while many wells opened onto lanes so whole blocks could share fresh water.',
     modernComparison:
       'Having 700 wells in one city meant nearly every family lived just steps away from fresh, clean water—a huge leap in public health.',
+    gallery: [
+      {
+        src: '/images/hr-courtyard-drains.jpg',
+        alt: 'Circular baked-brick neighborhood well surrounded by terracotta water jars on a paved Area HR street',
+        caption: 'Cylindrical Baked-Brick Well — Over 700 deep brick-lined wells brought clean groundwater directly into Mohenjo-daro’s neighborhoods (Jansen 1993, Fig. 5, p. 46).',
+      },
+    ],
     sourceCitation: 'Jansen (1993), pp. 39, 46 (Fig. 5)',
   },
   {
@@ -888,6 +979,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Mohenjo-daro’s masons built with standardized baked and unbaked bricks using clever interlocking patterns. Archaeologists even date older vs. newer layers by checking wall corners: lower (earlier) corners alternated three-quarter-length bricks, while upper (later) layers used quarter-length corner bricks!',
     modernComparison:
       'Like LEGO bricks engineered to interlock tightly so walls up to 1.5 meters thick wouldn’t crack during floods or earthquakes.',
+    gallery: [
+      {
+        src: '/images/hr-indoor-bath-drain.jpg',
+        alt: 'Close-up of precision interlocking baked-brick masonry courses in an Area HR courtyard home',
+        caption: 'Interlocking Baked-Brick Masonry — Alternating 3/4-length and 1/4-length corner bricks helped walls up to 1.5 m thick endure for centuries (Jansen 1993, p. 43).',
+      },
+    ],
     sourceCitation: 'Jansen (1993), p. 43; Green (2017), pp. 209–210',
   },
   {
@@ -903,6 +1001,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Unique to Mohenjo-daro among all Indus cities, the Great Bath held 160 cubic meters of fresh water supplied by one of just six extra-large wells on the Citadel. Tightly fitted baked bricks sealed with waterproofing kept the massive public pool from leaking, with steps descending at both ends.',
     modernComparison:
       'That’s about 42,000 gallons of water—built high up on a 12-meter artificial hill for communal rituals or civic gatherings!',
+    gallery: [
+      {
+        src: '/images/citadel-great-bath.jpg',
+        alt: 'Golden-hour reconstruction of Mohenjo-daro Great Bath with turquoise pool, brick staircases, and colonnaded verandas',
+        caption: 'The Great Bath in Its Prime (c. 2200 BCE) — 160 cubic meters of fresh water in a watertight baked-brick tank atop the Western Citadel (Jansen 1993, Fig. 3).',
+      },
+    ],
     vocabTerm: {
       word: 'Citadel',
       definition: 'The raised western mound of Mohenjo-daro (10–12m high), home to major non-residential public landmarks like the Great Bath and Pillared Hall.',
@@ -922,6 +1027,18 @@ export const HOTSPOTS: Hotspot[] = [
       'At the exact same time Egypt built the Pyramids for pharaohs and Mesopotamia raised royal ziggurats for deified kings, Mohenjo-daro left behind ZERO royal palaces, ZERO royal tombs, and ZERO giant statues of rulers, gods, or priests! Scholars think power was shared among overlapping groups—a heterarchy!',
     modernComparison:
       'Imagine a huge, well-organized city of 40,000 people run by councils, guilds, and neighborhood agreements instead of a single all-powerful king!',
+    gallery: [
+      {
+        src: '/images/citadel-great-bath.jpg',
+        alt: 'Citadel public courtyard and Lower City skyline showing civic water architecture rather than royal pyramids or king statues',
+        caption: 'Civic Architecture Over Royal Ego — Instead of royal tombs or colossal king statues, Mohenjo-daro invested in public baths, flood bunds, and clean water for 40,000 citizens.',
+      },
+      {
+        src: '/images/mudbrick-bund-wall.jpg',
+        alt: 'Massive sloping mud-brick Citadel retaining wall and ramp built through collective labor',
+        caption: 'Collective Action — Monumental flood platforms built to protect the entire community (Jansen 1993, p. 48; Green 2017, pp. 205–208).',
+      },
+    ],
     vocabTerm: {
       word: 'Heterarchy',
       definition: 'A society where groups are either unranked or ranked in different ways depending on the situation—sharing power instead of obeying one supreme ruler.',
@@ -968,6 +1085,13 @@ export const HOTSPOTS: Hotspot[] = [
       'Many large non-residential buildings on the Citadel—such as Area L’s Pillared Assembly Hall and the massive Granary loading platform with air ducts—sat on their own dedicated mud-brick foundation platforms. Scholars debate whether they hosted public councils, trade exchanges, or shared food storage.',
     modernComparison:
       'A shaded Bronze Age convention hall where representatives from different neighborhoods and partner Indus cities could gather.',
+    gallery: [
+      {
+        src: '/images/citadel-pillared-hall.jpg',
+        alt: 'Interior of the Pillared Assembly Hall in Area L with rows of square baked-brick piers, timber ceiling beams, and diverse elders meeting peacefully',
+        caption: 'The Pillared Assembly Hall (Area L) — 20 brick piers on a dedicated foundation platform creating a cool gathering hall for civic councils (Jansen 1993, p. 43; Green 2017, p. 210).',
+      },
+    ],
     sourceCitation: 'Jansen (1993), pp. 43–44, Fig. 12; Green (2017), p. 210',
   },
 ];

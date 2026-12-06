@@ -236,6 +236,29 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
         </div>
 
         <div className="minigame-body">
+          <div className="minigame-photo-strip">
+            <figure className="gallery-figure">
+              <img
+                src="/images/hr-indoor-bath-drain.jpg"
+                alt="Ancient Mohenjo-daro indoor paved baked-brick bathing platform draining through a wall chute"
+                className="gallery-img gallery-img-compact"
+              />
+              <figcaption className="gallery-caption">
+                Indoor sloped baked-brick bathing platform &amp; terracotta wall chute
+              </figcaption>
+            </figure>
+            <figure className="gallery-figure">
+              <img
+                src="/images/hr-courtyard-drains.jpg"
+                alt="Area HR residential lane with cylindrical brick well and covered baked-brick street drain"
+                className="gallery-img gallery-img-compact"
+              />
+              <figcaption className="gallery-caption">
+                Neighborhood brick well &amp; covered street drain in Area HR
+              </figcaption>
+            </figure>
+          </div>
+
           <p className="minigame-intro">
             Kavi wants to see if a modern traveler understands Mohenjo-daro’s 4,200-year-old indoor plumbing! Click the
             4 engineering steps in order from <strong>Step 1 → Step 4</strong>.
