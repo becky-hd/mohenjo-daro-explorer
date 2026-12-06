@@ -82,7 +82,7 @@ class SimplePdfDoc {
 
     if (withContinuationHeader) {
       this.currentOps.push('0.48 0.31 0.20 rg');
-      this.currentOps.push(`BT /F3 8.5 Tf ${MARGIN_X} ${PAGE_HEIGHT - 32} Td (${escapePdfString('Chrono-Footsteps: Mohenjo-daro - Student Field Journal')}) Tj ET`);
+      this.currentOps.push(`BT /F3 8.5 Tf ${MARGIN_X} ${PAGE_HEIGHT - 32} Td (${escapePdfString("Historian's Footsteps: Mohenjo-daro - Student Field Journal")}) Tj ET`);
       this.currentOps.push('0.83 0.72 0.57 RG 0.8 w');
       this.currentOps.push(`${MARGIN_X} ${PAGE_HEIGHT - 38} m ${PAGE_WIDTH - MARGIN_X} ${PAGE_HEIGHT - 38} l S`);
       this.cursorY = PAGE_HEIGHT - 58;
@@ -258,7 +258,7 @@ export function buildFieldJournalPdfBytes(progress: GameProgress): Uint8Array {
   });
 
   doc.addTitleBanner(
-    'Chrono-Footsteps: Mohenjo-daro - Field Journal',
+    "Historian's Footsteps: Mohenjo-daro - Field Journal",
     `Explorer: ${progress.travelerName}  |  Date: ${dateStr}`,
     `Districts: ${progress.visitedZones.length}/${Object.keys(CITY_ZONES).length}  |  Citizens: ${progress.talkedNpcIds.length}/${NPCS.length}  |  Discoveries: ${progress.discoveredHotspotIds.length}/${HOTSPOTS.length}  |  Notes: ${progress.studentNotes.length}`
   );

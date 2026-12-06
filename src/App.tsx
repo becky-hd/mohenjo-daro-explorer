@@ -370,7 +370,7 @@ export const App: React.FC = () => {
           {/* Right Column: Mission Briefing & Portal Launch */}
           <div className="intro-card">
             <div className="intro-eyebrow">TIME-TRAVEL ARCHAEOLOGY MISSION · GRADES 6–8</div>
-            <h1 className="intro-title">Chrono-Footsteps: Mohenjo-daro</h1>
+            <h1 className="intro-title">Historian’s Footsteps: Mohenjo-daro</h1>
             <p className="intro-subtitle">
               A City of 40,000 People. Zero Kings. One Unsolved Script.
             </p>

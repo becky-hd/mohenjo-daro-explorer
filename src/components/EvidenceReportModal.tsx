@@ -56,7 +56,7 @@ export const EvidenceReportModal: React.FC<EvidenceReportModalProps> = ({
       onUpdateTravelerName(nameDraft);
     }
     const text = [
-      `CHRONO-FOOTSTEPS: MOHENJO-DARO (c. 2200 BCE) — FIELD REPORT`,
+      `HISTORIAN'S FOOTSTEPS: MOHENJO-DARO (c. 2200 BCE) — FIELD REPORT`,
       `Explorer: ${cleanDisplayName}`,
       `Rank: ${rankTitle} (${overallPercent}% Complete)`,
       `Citizens Interviewed: ${progress.talkedNpcIds.length}/${NPCS.length}`,

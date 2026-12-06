@@ -1,4 +1,4 @@
-# Chrono-Footsteps: Mohenjo-daro (c. 2200 BCE)
+# Historian's Footsteps: Mohenjo-daro (c. 2200 BCE)
 
 An interactive middle-school history exploration game (Grades 6–8) where students play as a modern time traveler walking through ancient **Mohenjo-daro** at its prime, interviewing citizens across **seven distinct social classes and civic roles**, inspecting **14 real archaeological features**, completing **2 hands-on Indus engineering labs**, and solving the mystery of what made the Indus Civilization unique.
 
