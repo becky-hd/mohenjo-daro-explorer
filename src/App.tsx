@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CITY_ZONES, HOTSPOTS } from './data/worldData';
+import { BUILDING_PHOTOS, BuildingPhotoSpec } from './data/buildingPhotos';
 import { NPCS } from './data/npcs';
 import { CityCanvas, NearbyInteractable } from './components/CityCanvas';
 import { DialogueModal } from './components/DialogueModal';
@@ -26,6 +27,7 @@ type ActiveModal =
   | { type: 'minigame'; game: 'weights' | 'drainage' | 'farming' }
   | { type: 'map' }
   | { type: 'scene-photo' }
+  | { type: 'building-photo'; building: BuildingPhotoSpec }
   | { type: 'journal' }
   | { type: 'report' }
   | { type: 'confirm-reset' };
@@ -178,6 +180,16 @@ export const App: React.FC = () => {
     [progress.discoveredHotspotIds, soundEnabled]
   );
 
+  const handleOpenBuildingPhoto = useCallback(
+    (obstacleId: string) => {
+      const building = BUILDING_PHOTOS[obstacleId];
+      if (!building) return;
+      setActiveModal({ type: 'building-photo', building });
+      playTone('discover', soundEnabled);
+    },
+    [soundEnabled]
+  );
+
   const handleAskChoice = (choice: DialogueChoice) => {
     setProgress((prev) => ({
       ...prev,
@@ -202,6 +214,47 @@ export const App: React.FC = () => {
         },
       };
     });
+  }, []);
+
+  const handleAddNote = useCallback((topic: string, text: string) => {
+    const trimmed = text.trim().slice(0, 1200);
+    if (!trimmed) return;
+    const timestamp = new Date().toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+    setProgress((prev) => ({
+      ...prev,
+      studentNotes: [
+        {
+          id: `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          topic: topic.trim().slice(0, 48) || 'General Observation',
+          text: trimmed,
+          createdAt: timestamp,
+        },
+        ...prev.studentNotes,
+      ].slice(0, 60),
+    }));
+  }, []);
+
+  const handleUpdateNote = useCallback((noteId: string, topic: string, text: string) => {
+    const trimmed = text.trim().slice(0, 1200);
+    if (!trimmed) return;
+    setProgress((prev) => ({
+      ...prev,
+      studentNotes: prev.studentNotes.map((n) =>
+        n.id === noteId
+          ? { ...n, topic: topic.trim().slice(0, 48) || 'General Observation', text: trimmed }
+          : n
+      ),
+    }));
+  }, []);
+
+  const handleDeleteNote = useCallback((noteId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      studentNotes: prev.studentNotes.filter((n) => n.id !== noteId),
+    }));
   }, []);
 
   const handleCompleteMiniGame = (game: 'weights' | 'drainage' | 'farming') => {
@@ -455,6 +508,7 @@ export const App: React.FC = () => {
             onZoneTransition={handleZoneTransition}
             onOpenNpc={handleOpenNpc}
             onOpenHotspot={handleOpenHotspot}
+            onOpenBuildingPhoto={handleOpenBuildingPhoto}
             onNearbyChange={setNearby}
           />
 
@@ -620,11 +674,11 @@ export const App: React.FC = () => {
 
       {activeModal.type === 'journal' && (
         <FieldJournalModal
-          talkedNpcIds={progress.talkedNpcIds}
-          askedChoiceIds={progress.askedChoiceIds}
-          npcChatLogs={progress.npcChatLogs}
-          discoveredHotspotIds={progress.discoveredHotspotIds}
-          completedMiniGames={progress.completedMiniGames}
+          progress={progress}
+          onAddNote={handleAddNote}
+          onUpdateNote={handleUpdateNote}
+          onDeleteNote={handleDeleteNote}
+          onUpdateTravelerName={handleUpdateTravelerName}
           onClose={() => setActiveModal({ type: 'none' })}
         />
       )}
@@ -637,6 +691,72 @@ export const App: React.FC = () => {
           onResetGame={() => setActiveModal({ type: 'confirm-reset' })}
           onClose={() => setActiveModal({ type: 'none' })}
         />
+      )}
+
+      {activeModal.type === 'building-photo' && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="building-photo-title"
+          onClick={() => setActiveModal({ type: 'none' })}
+        >
+          <div className="modal-card scene-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <div className="hotspot-badges">
+                  <span className="category-pill">📷 Building Reconstruction</span>
+                  <span className="new-discovery-pill">{activeModal.building.badge}</span>
+                </div>
+                <h2 id="building-photo-title" className="modal-title">
+                  {activeModal.building.title}
+                </h2>
+                <p className="npc-perspective">{activeModal.building.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                className="icon-close-btn"
+                onClick={() => setActiveModal({ type: 'none' })}
+                aria-label="Close building photo"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="scene-modal-body">
+              <figure className="scene-hero-figure">
+                <img
+                  src={activeModal.building.photo.src}
+                  alt={activeModal.building.photo.alt}
+                  className="scene-hero-img"
+                />
+                <figcaption className="scene-hero-caption">
+                  {activeModal.building.photo.caption}
+                </figcaption>
+              </figure>
+              <p className="hotspot-summary">{activeModal.building.summary}</p>
+              <div className="building-highlights-box">
+                <div className="box-label">🏛️ Architectural Details</div>
+                <ul>
+                  {activeModal.building.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="citation-footer">
+                <strong>Primary Scholarship Source:</strong> {activeModal.building.sourceCitation}
+              </div>
+            </div>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => setActiveModal({ type: 'none' })}
+              >
+                Back to Street
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {activeModal.type === 'scene-photo' && (

@@ -1,4 +1,4 @@
-import { ChatLogEntry, GameProgress, ZoneId } from '../types';
+import { ChatLogEntry, GameProgress, StudentNote, ZoneId } from '../types';
 
 const STORAGE_KEY = 'chrono_mohenjo_daro_progress_v1';
 
@@ -20,6 +20,7 @@ export function createInitialProgress(travelerName = 'Time Traveler'): GameProgr
     talkedNpcIds: [],
     askedChoiceIds: [],
     npcChatLogs: {},
+    studentNotes: [],
     discoveredHotspotIds: [],
     completedMiniGames: [],
     solvedEvidenceIds: [],
@@ -84,6 +85,25 @@ function sanitizeChatLogs(raw: unknown): Record<string, ChatLogEntry[]> {
   return result;
 }
 
+function sanitizeStudentNotes(raw: unknown): StudentNote[] {
+  if (!Array.isArray(raw)) return [];
+  const notes: StudentNote[] = [];
+  for (const item of raw.slice(-60)) {
+    if (!item || typeof item !== 'object') continue;
+    const n = item as Record<string, unknown>;
+    if (typeof n.id !== 'string' || typeof n.text !== 'string') continue;
+    const text = n.text.trim().slice(0, 1200);
+    if (!text) continue;
+    notes.push({
+      id: n.id.slice(0, 64),
+      topic: typeof n.topic === 'string' && n.topic.trim() ? n.topic.trim().slice(0, 48) : 'General',
+      text,
+      createdAt: typeof n.createdAt === 'string' ? n.createdAt.slice(0, 40) : '',
+    });
+  }
+  return notes;
+}
+
 export function loadProgress(): GameProgress | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -114,6 +134,7 @@ export function loadProgress(): GameProgress | null {
       talkedNpcIds: isStringArray(obj.talkedNpcIds) ? obj.talkedNpcIds : [],
       askedChoiceIds: isStringArray(obj.askedChoiceIds) ? obj.askedChoiceIds : [],
       npcChatLogs: sanitizeChatLogs(obj.npcChatLogs),
+      studentNotes: sanitizeStudentNotes(obj.studentNotes),
       discoveredHotspotIds: isStringArray(obj.discoveredHotspotIds) ? obj.discoveredHotspotIds : [],
       completedMiniGames,
       solvedEvidenceIds: isStringArray(obj.solvedEvidenceIds) ? obj.solvedEvidenceIds : [],

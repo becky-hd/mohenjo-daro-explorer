@@ -177,6 +177,13 @@ export interface ChatLogEntry {
   artifactPhoto?: ArtifactPhoto;
 }
 
+export interface StudentNote {
+  id: string;
+  topic: string;
+  text: string;
+  createdAt: string;
+}
+
 export interface GameProgress {
   travelerName: string;
   currentZone: ZoneId;
@@ -184,6 +191,7 @@ export interface GameProgress {
   talkedNpcIds: string[];
   askedChoiceIds: string[];
   npcChatLogs: Record<string, ChatLogEntry[]>;
+  studentNotes: StudentNote[];
   discoveredHotspotIds: string[];
   completedMiniGames: ('weights' | 'drainage' | 'farming')[];
   solvedEvidenceIds: string[];

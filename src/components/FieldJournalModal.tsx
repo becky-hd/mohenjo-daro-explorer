@@ -1,33 +1,107 @@
 import React, { useState } from 'react';
-import { HOTSPOTS } from '../data/worldData';
+import { CITY_ZONES, HOTSPOTS } from '../data/worldData';
 import { NPCS } from '../data/npcs';
-import { ChatLogEntry } from '../types';
+import { ChatLogEntry, GameProgress, StudentNote } from '../types';
+import { downloadFieldJournalPdf } from '../utils/pdfExport';
 import { NpcPortrait } from './NpcPortrait';
 
 interface FieldJournalModalProps {
-  talkedNpcIds: string[];
-  askedChoiceIds: string[];
-  npcChatLogs: Record<string, ChatLogEntry[]>;
-  discoveredHotspotIds: string[];
-  completedMiniGames: ('weights' | 'drainage' | 'farming')[];
+  progress: GameProgress;
+  onAddNote: (topic: string, text: string) => void;
+  onUpdateNote: (noteId: string, topic: string, text: string) => void;
+  onDeleteNote: (noteId: string) => void;
+  onUpdateTravelerName: (rawName: string) => void;
   onClose: () => void;
 }
 
-type JournalTab = 'citizens' | 'discoveries' | 'vocab' | 'sources';
+type JournalTab = 'notes' | 'citizens' | 'discoveries' | 'vocab' | 'sources';
+
+const NOTE_TOPICS = [
+  'General Observation',
+  'Social Classes & Heterarchy',
+  'Architecture & Platforms',
+  'Water & Sanitation',
+  'Trade, Weights & Script',
+  'Agriculture & Climate',
+] as const;
+
+const REFLECTION_PROMPTS = [
+  'What surprised me most about Mohenjo-daro is...',
+  'Comparing different social classes, I noticed that...',
+  'Unlike Egypt or Mesopotamia, Mohenjo-daro was unique because...',
+  'Indus farmers prepared for changing weather and drought by...',
+] as const;
 
 export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
-  talkedNpcIds,
-  askedChoiceIds,
-  npcChatLogs,
-  discoveredHotspotIds,
-  completedMiniGames,
+  progress,
+  onAddNote,
+  onUpdateNote,
+  onDeleteNote,
+  onUpdateTravelerName,
   onClose,
 }) => {
-  const [tab, setTab] = useState<JournalTab>('citizens');
+  const {
+    talkedNpcIds,
+    askedChoiceIds,
+    npcChatLogs,
+    studentNotes,
+    discoveredHotspotIds,
+    completedMiniGames,
+  } = progress;
+
+  const [tab, setTab] = useState<JournalTab>('notes');
   const [collapsedIds, setCollapsedIds] = useState<Record<string, boolean>>({});
+  const [noteTopic, setNoteTopic] = useState<string>(NOTE_TOPICS[0]);
+  const [noteText, setNoteText] = useState<string>('');
+  const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
+  const [nameDraft, setNameDraft] = useState<string>(
+    progress.travelerName === 'Time Traveler' ? '' : progress.travelerName
+  );
+  const [pdfExportedNotice, setPdfExportedNotice] = useState<boolean>(false);
 
   const toggleNpcChat = (npcId: string) => {
     setCollapsedIds((prev) => ({ ...prev, [npcId]: !prev[npcId] }));
+  };
+
+  const handleSaveNote = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = noteText.trim().slice(0, 1200);
+    if (!trimmed) return;
+    if (editingNoteId) {
+      onUpdateNote(editingNoteId, noteTopic, trimmed);
+      setEditingNoteId(null);
+    } else {
+      onAddNote(noteTopic, trimmed);
+    }
+    setNoteText('');
+  };
+
+  const handleStartEditNote = (note: StudentNote) => {
+    setEditingNoteId(note.id);
+    setNoteTopic(note.topic);
+    setNoteText(note.text);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingNoteId(null);
+    setNoteText('');
+  };
+
+  const handlePromptClick = (starter: string) => {
+    setNoteText((prev) => (prev.trim().length === 0 ? `${starter} ` : `${prev.trim()}\n${starter} `));
+  };
+
+  const handleExportPdf = () => {
+    if (nameDraft.trim()) {
+      onUpdateTravelerName(nameDraft);
+    }
+    const exportSnapshot: GameProgress = {
+      ...progress,
+      travelerName: nameDraft.trim() ? nameDraft.trim().slice(0, 24) : progress.travelerName,
+    };
+    downloadFieldJournalPdf(exportSnapshot);
+    setPdfExportedNotice(true);
+    window.setTimeout(() => setPdfExportedNotice(false), 2600);
   };
 
   const vocabItems = HOTSPOTS.filter((h) => h.vocabTerm).map((h) => ({
@@ -37,6 +111,8 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
     definition: h.vocabTerm!.definition,
     source: h.sourceCitation,
   }));
+
+  const currentLocationName = CITY_ZONES[progress.currentZone].name;
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="journal-title">
@@ -48,12 +124,30 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
               📓 Chrono-Field Journal
             </h2>
           </div>
-          <button type="button" className="icon-close-btn" onClick={onClose} aria-label="Close field journal">
-            ✕
-          </button>
+          <div className="journal-header-actions">
+            <button
+              type="button"
+              className="btn-accent journal-pdf-btn"
+              onClick={handleExportPdf}
+            >
+              {pdfExportedNotice ? '✓ PDF Downloaded!' : '📄 Export PDF'}
+            </button>
+            <button type="button" className="icon-close-btn" onClick={onClose} aria-label="Close field journal">
+              ✕
+            </button>
+          </div>
         </div>
 
         <div className="journal-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'notes'}
+            className={tab === 'notes' ? 'tab-btn tab-btn-active' : 'tab-btn'}
+            onClick={() => setTab('notes')}
+          >
+            📝 My Notes ({studentNotes.length})
+          </button>
           <button
             type="button"
             role="tab"
@@ -93,6 +187,124 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
         </div>
 
         <div className="journal-content">
+          {tab === 'notes' && (
+            <div className="notes-panel">
+              <div className="notes-meta-bar">
+                <label htmlFor="journal-student-name" className="notes-name-label">
+                  Student Name (shown on PDF export):
+                </label>
+                <input
+                  id="journal-student-name"
+                  type="text"
+                  className="notes-name-input"
+                  maxLength={24}
+                  placeholder="e.g., Maya, Leo, or Time Traveler"
+                  value={nameDraft}
+                  onChange={(e) => {
+                    setNameDraft(e.target.value);
+                    onUpdateTravelerName(e.target.value);
+                  }}
+                />
+                <span className="notes-location-pill">📍 {currentLocationName}</span>
+              </div>
+
+              <form className="note-composer" onSubmit={handleSaveNote}>
+                <div className="note-composer-top">
+                  <label htmlFor="note-topic-select" className="notes-field-label">
+                    {editingNoteId ? 'Editing Note · Topic:' : 'New Field Note · Topic:'}
+                  </label>
+                  <select
+                    id="note-topic-select"
+                    className="note-topic-select"
+                    value={noteTopic}
+                    onChange={(e) => setNoteTopic(e.target.value)}
+                  >
+                    {NOTE_TOPICS.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="prompt-chips-row">
+                  <span className="prompt-chips-label">Need a starter?</span>
+                  {REFLECTION_PROMPTS.map((starter) => (
+                    <button
+                      key={starter}
+                      type="button"
+                      className="prompt-chip-btn"
+                      onClick={() => handlePromptClick(starter)}
+                    >
+                      + “{starter}”
+                    </button>
+                  ))}
+                </div>
+
+                <textarea
+                  className="note-textarea"
+                  rows={4}
+                  maxLength={1200}
+                  value={noteText}
+                  onChange={(e) => setNoteText(e.target.value)}
+                  placeholder="Jot down what you noticed, questions you have, or clues about what made Mohenjo-daro unique..."
+                  aria-label="Write your field journal note"
+                />
+
+                <div className="note-composer-footer">
+                  <span className="note-char-count">{noteText.length}/1200 characters · Auto-included in PDF export</span>
+                  <div className="note-composer-btns">
+                    {editingNoteId && (
+                      <button type="button" className="btn-secondary" onClick={handleCancelEdit}>
+                        Cancel
+                      </button>
+                    )}
+                    <button type="submit" className="btn-primary" disabled={noteText.trim().length === 0}>
+                      {editingNoteId ? 'Update Note' : '+ Save Note'}
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              {studentNotes.length === 0 ? (
+                <div className="notes-empty-state">
+                  No personal notes yet! Write your observations above as you explore Mohenjo-daro, then click{' '}
+                  <strong>📄 Export PDF</strong> to download your complete Field Journal for class.
+                </div>
+              ) : (
+                <div className="saved-notes-list">
+                  {studentNotes.map((note) => (
+                    <article key={note.id} className="saved-note-card">
+                      <div className="saved-note-header">
+                        <div className="saved-note-meta">
+                          <span className="category-pill">{note.topic}</span>
+                          {note.createdAt && <span className="saved-note-time">{note.createdAt}</span>}
+                        </div>
+                        <div className="saved-note-actions">
+                          <button
+                            type="button"
+                            className="note-action-btn"
+                            onClick={() => handleStartEditNote(note)}
+                          >
+                            Edit
+                          </button>
+                          <button
+                            type="button"
+                            className="note-action-btn note-action-delete"
+                            onClick={() => onDeleteNote(note.id)}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                      <p className="saved-note-body">{note.text}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {tab === 'citizens' && (
             <div className="journal-citizens-list">
               {NPCS.map((npc) => {
