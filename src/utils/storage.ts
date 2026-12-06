@@ -4,6 +4,7 @@ const STORAGE_KEY = 'chrono_mohenjo_daro_progress_v1';
 
 const VALID_ZONES: ReadonlySet<ZoneId> = new Set([
   'river-docks',
+  'indus-farmlands',
   'crossroads',
   'block1-workshop',
   'hr-neighborhood',
@@ -52,7 +53,9 @@ export function loadProgress(): GameProgress | null {
       : ['river-docks' as ZoneId];
 
     const completedMiniGames = isStringArray(obj.completedMiniGames)
-      ? (obj.completedMiniGames.filter((m) => m === 'weights' || m === 'drainage') as ('weights' | 'drainage')[])
+      ? (obj.completedMiniGames.filter(
+          (m) => m === 'weights' || m === 'drainage' || m === 'farming'
+        ) as ('weights' | 'drainage' | 'farming')[])
       : [];
 
     return {

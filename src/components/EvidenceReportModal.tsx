@@ -34,7 +34,7 @@ export const EvidenceReportModal: React.FC<EvidenceReportModalProps> = ({
   const overallPercent = Math.round(
     ((progress.talkedNpcIds.length / NPCS.length) * 40 +
       (progress.discoveredHotspotIds.length / HOTSPOTS.length) * 35 +
-      (progress.completedMiniGames.length / 2) * 15 +
+      (progress.completedMiniGames.length / 3) * 15 +
       (progress.solvedEvidenceIds.length / EVIDENCE_STATEMENTS.length) * 10)
   );
 
@@ -52,9 +52,9 @@ export const EvidenceReportModal: React.FC<EvidenceReportModalProps> = ({
       `Rank: ${rankTitle} (${overallPercent}% Complete)`,
       `Citizens Interviewed: ${progress.talkedNpcIds.length}/${NPCS.length}`,
       `Archaeological Clues Logged: ${progress.discoveredHotspotIds.length}/${HOTSPOTS.length}`,
-      `Hands-On Challenges Completed: ${progress.completedMiniGames.length}/2`,
+      `Hands-On Challenges Completed: ${progress.completedMiniGames.length}/3`,
       `Evidence Board Verified: ${progress.solvedEvidenceIds.length}/${EVIDENCE_STATEMENTS.length}`,
-      `Sources: Adam S. Green (2017), Cambridge Archaeological Journal; Michael R. N. Jansen (1993), National Gallery of Art.`,
+      `Sources: Adam S. Green (2017), Cambridge Archaeological Journal; Michael R. N. Jansen (1993), National Gallery of Art; Jennifer Bates & Jungwoo Choi (2023), Antiquity.`,
     ].join('\n');
     try {
       await navigator.clipboard.writeText(text);

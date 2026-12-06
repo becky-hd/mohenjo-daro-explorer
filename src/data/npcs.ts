@@ -580,4 +580,92 @@ export const NPCS: NpcCharacter[] = [
     fallbackReply:
       'Wait while I balance this scale! Ask me about the five Indus cities, our precision chert stone weights, or the Pillared Assembly Hall here on the Citadel!',
   },
+
+  {
+    id: 'rohan-farmer',
+    name: 'Rohan',
+    title: 'Indus Agronomist & Village Farmer',
+    socialClass: 'Rural Farming Community',
+    zoneId: 'indus-farmlands',
+    x: 410,
+    y: 280,
+    avatarStyle: {
+      skin: '#AD724E',
+      tunic: '#4E7A45',
+      shawl: '#E8C57B',
+      accent: '#B94E32',
+      hair: '#1E1815',
+      accessory: 'scarf',
+    },
+    greeting:
+      'Welcome down to the Southern Farmlands, traveler! Mind the muddy furrows—we’re threshing golden wheat for Mohenjo-daro’s kitchens while tending green millet and cotton plots beside the Indus.',
+    classPerspective:
+      'Rohan speaks for the rural farming communities whose strategic crop choices fed 40,000 urban citizens—and determined how well different regions weathered climate change!',
+    choices: [
+      {
+        id: 'rohan-three-seasons',
+        playerPrompt: 'Whoa—what kinds of crops do Indus farmers actually grow out here?',
+        npcReply:
+          'We don’t just grow one thing—we farm across THREE seasons! In cool winter (Rabi), we harvest high-yield wheat, barley, peas, lentils, chickpeas, and flax. When summer monsoons arrive (Kharif), farmers grow rice, six kinds of drought-hardy millets, mung and black beans, sesame, dates, and cotton for those fine robes you saw in the city! And in the dry summer gap (Zaid), we even grow melons, gourds, almonds, and walnuts!',
+        modernReaction: 'Wheat, rice, millets, chickpeas, melons, AND cotton?! Your ancient menu is stacked!',
+        archaeologistNote:
+          'Jennifer Bates & Jungwoo Choi (2023, Table 2, p. 1491) compile archaeobotanical seed records across Indus sites showing rich three-season cropping: Rabi (winter), Kharif (summer monsoon), and Zaid (summer dry).',
+        sourceCitation: 'Bates & Choi (2023), Antiquity 97(396), Table 2, p. 1491',
+        unlocksConcept: 'Three-Season Indus Agriculture (Rabi, Kharif & Zaid)',
+        artifactPhoto: {
+          src: '/images/indus-crops-baskets.jpg',
+          alt: 'Harvest baskets of ancient Indus wheat, barley, millets, rice, chickpeas, cotton bolls, dates, and melon',
+          caption: 'Three-Season Indus Crops — Winter Rabi grains/pulses, Summer Monsoon Kharif millets/rice/cotton, and Dry-Summer Zaid melons.',
+        },
+      },
+      {
+        id: 'rohan-monocrop-choice',
+        playerPrompt: 'Why do big cities like Mohenjo-daro and Harappa grow so much wheat and barley compared to small villages?',
+        npcReply:
+          'Ah, that’s the hardest choice every Indus farmer faces! Giant "cereal cities" like Mohenjo-daro and Harappa have 40,000 hungry mouths to feed—so they demand huge, high-yield winter monocrops of wheat and barley! It produces mountains of grain fast, BUT it puts all your "eggs in one basket." Meanwhile, my cousins in dry Gujarat (at Rojdi and Khirsara) and north-east villages (like Masudpur VII) mix crops using polyculture, intercropping, and maslin—sowing two cereals together so if one fails, the family still eats!',
+        modernReaction: 'Whoa—so high-yield monocropping feeds huge cities, while diverse polyculture protects villages when weather gets crazy!',
+        archaeologistNote:
+          'Bates & Choi (2023) contrast urban "supply-driven" wheat/barley monocultures (80% of 250,000 seeds at Harappa; also dominant at Mohenjo-daro) with flexible village multicropping, intercropping, and maslin in Gujarat and the North-East.',
+        sourceCitation: 'Bates & Choi (2023), pp. 1492–1496, Fig. 2',
+        unlocksConcept: 'Monocropping vs. Resilient Polyculture',
+      },
+      {
+        id: 'rohan-climate',
+        playerPrompt: 'What happens if the monsoon rains suddenly weaken or a long drought hits?',
+        npcReply:
+          'We call weather like that "unpredictable unpredictability"! If a severe dry spell strikes—like the great aridification your historians call the 4.2kya event—cities locked into wheat-and-barley supply chains get hit hardest and people eventually scatter into smaller villages. Flexible farmers who switch from thirsty barley to hardy summer millets, sorghum, and rice (just like farmers at Khirsara and Kanmer did!) survive the storm. Want to test your own farming strategy against drought and city demand?',
+        modernReaction: 'Yes! Let me try balancing city harvests and drought resilience!',
+        archaeologistNote:
+          'During the Late Harappan phase (c. 1900–1700 BCE) and 4.2kya aridification event, rigid urban cereal supply chains struggled (Mohenjo-daro and Rakhigarhi were eventually abandoned), while flexible farming villages adapted by shifting to diverse kharif millets and multi-season cropping.',
+        sourceCitation: 'Bates & Choi (2023), pp. 1490, 1494–1497',
+        unlocksConcept: 'Farmer Agency & Climate Resilience (4.2kya Event)',
+        triggersMiniGame: 'farming',
+      },
+    ],
+    keywordAnswers: [
+      {
+        keywords: ['crop', 'food', 'eat', 'wheat', 'barley', 'rice', 'millet', 'cotton', 'melon', 'rabi', 'kharif', 'zaid'],
+        npcReply:
+          'Indus farmers work three seasons! Rabi (winter): wheat, barley, peas, lentils, chickpeas, flax. Kharif (summer monsoon): rice, foxtail/pearl/sorghum/sawa millets, mung beans, sesame, cotton, dates. Zaid (dry summer): melons, gourds, almonds, and walnuts!',
+        archaeologistNote: 'See Bates & Choi (2023), Table 2 (p. 1491) for the complete archaeobotanical crop list.',
+        sourceCitation: 'Bates & Choi (2023), p. 1491',
+      },
+      {
+        keywords: ['drought', 'climate', 'rain', 'monsoon', 'collapse', '4.2', 'abandon', 'end', 'decline'],
+        npcReply:
+          'Climate stress didn’t hit every Indus region the same way! During the Late Harappan dry period (the 4.2kya event), cities dependent on single-crop wheat/barley supply chains struggled, whereas villages in Gujarat and the North-East stayed resilient by mixing drought-hardy millets, pulses, and multi-season crops.',
+        archaeologistNote: 'Bates & Choi argue human farming choices and regional diversity shaped resilience rather than a uniform "collapse."',
+        sourceCitation: 'Bates & Choi (2023), pp. 1489–1490, 1495–1497',
+      },
+      {
+        keywords: ['monocrop', 'polyculture', 'maslin', 'intercrop', 'yield', 'gujarat', 'rojdi', 'khirsara', 'village'],
+        npcReply:
+          'Monocropping gives huge short-term yields to feed big cities—putting your "eggs in one basket." Polyculture, sequential cropping, and maslin (sowing two or more cereals together, as at Rojdi) trade peak yield for long-term safety and flexibility!',
+        archaeologistNote: 'At Khirsara in Gujarat, farmers shifted from 90% barley in the Early Harappan to 49% in the Harappan to mostly kharif pearl millet, rice, and sorghum in the Late Harappan.',
+        sourceCitation: 'Bates & Choi (2023), pp. 1492, 1494–1495',
+      },
+    ],
+    fallbackReply:
+      'Brushing chaff off my sleeves—ask me about our three-season crops (Rabi, Kharif, Zaid), why cities grew wheat monocrops while villages used polyculture and maslin, or how farmers survived drought!',
+  },
 ];

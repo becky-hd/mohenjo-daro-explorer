@@ -19,6 +19,7 @@ const ZONE_ORDER: ZoneId[] = [
   'crossroads',
   'block1-workshop',
   'river-docks',
+  'indus-farmlands',
 ];
 
 export const ChronoMapModal: React.FC<ChronoMapModalProps> = ({
@@ -75,17 +76,18 @@ export const ChronoMapModal: React.FC<ChronoMapModalProps> = ({
               <g stroke="#7A4E2D" strokeWidth="3" strokeDasharray="6 5" opacity="0.7">
                 <line x1="103" y1="125" x2="103" y2="220" />
                 <line x1="103" y1="125" x2="268" y2="188" />
-                <line x1="103" y1="220" x2="380" y2="130" />
-                <line x1="268" y1="188" x2="380" y2="130" />
+                <line x1="103" y1="220" x2="380" y2="122" />
+                <line x1="268" y1="188" x2="380" y2="122" />
                 <line x1="268" y1="188" x2="380" y2="238" />
-                <line x1="380" y1="130" x2="380" y2="238" />
-                <line x1="380" y1="130" x2="508" y2="178" />
+                <line x1="380" y1="122" x2="380" y2="238" />
+                <line x1="380" y1="122" x2="504" y2="122" />
+                <line x1="504" y1="122" x2="504" y2="238" />
               </g>
 
               {/* Compass Rose */}
               <g transform="translate(56, 304)">
                 <text x="0" y="0" fill="#4A2E1B" fontSize="11" fontWeight="700">
-                  ▲ N · Based on Jansen (1993) &amp; Green (2017)
+                  ▲ N · Based on Jansen (1993), Green (2017) &amp; Bates &amp; Choi (2023)
                 </text>
               </g>
 
@@ -96,9 +98,10 @@ export const ChronoMapModal: React.FC<ChronoMapModalProps> = ({
                   'great-bath': { cx: 103, cy: 125 },
                   'pillared-hall': { cx: 103, cy: 222 },
                   'hr-neighborhood': { cx: 268, cy: 188 },
-                  crossroads: { cx: 380, cy: 130 },
+                  crossroads: { cx: 380, cy: 122 },
                   'block1-workshop': { cx: 380, cy: 238 },
-                  'river-docks': { cx: 506, cy: 178 },
+                  'river-docks': { cx: 504, cy: 122 },
+                  'indus-farmlands': { cx: 504, cy: 238 },
                 };
                 const { cx, cy } = coords[zId];
                 const isHere = currentZone === zId;

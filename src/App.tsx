@@ -23,7 +23,7 @@ type ActiveModal =
   | { type: 'none' }
   | { type: 'npc'; npc: NpcCharacter }
   | { type: 'hotspot'; hotspot: Hotspot; isFirst: boolean }
-  | { type: 'minigame'; game: 'weights' | 'drainage' }
+  | { type: 'minigame'; game: 'weights' | 'drainage' | 'farming' }
   | { type: 'map' }
   | { type: 'scene-photo' }
   | { type: 'journal' }
@@ -147,7 +147,7 @@ export const App: React.FC = () => {
     }));
   };
 
-  const handleCompleteMiniGame = (game: 'weights' | 'drainage') => {
+  const handleCompleteMiniGame = (game: 'weights' | 'drainage' | 'farming') => {
     setProgress((prev) => ({
       ...prev,
       completedMiniGames: prev.completedMiniGames.includes(game)
@@ -214,10 +214,10 @@ export const App: React.FC = () => {
           </div>
 
           <div className="intro-highlights">
-            <div className="highlight-pill">🚶 Walk 6 Historic Districts</div>
-            <div className="highlight-pill">💬 Interview 7 Social Classes</div>
-            <div className="highlight-pill">🔎 Uncover 14 Real Clues</div>
-            <div className="highlight-pill">⚖️ 2 Hands-On Indus Labs</div>
+            <div className="highlight-pill">🚶 Walk 7 Historic Districts</div>
+            <div className="highlight-pill">💬 Interview 8 Social Classes</div>
+            <div className="highlight-pill">🔎 Uncover 16 Real Clues</div>
+            <div className="highlight-pill">🌾 3 Hands-On Indus Labs</div>
           </div>
 
           <form className="intro-form" onSubmit={handleStartJourney}>
@@ -241,8 +241,9 @@ export const App: React.FC = () => {
           </form>
 
           <p className="intro-sources">
-            Grounded in archaeological research by Adam S. Green (2017, <em>Cambridge Archaeological Journal</em>) &amp;
-            Michael R. N. Jansen (1993, <em>National Gallery of Art</em>).
+            Grounded in archaeological research by Adam S. Green (2017, <em>Cambridge Archaeological Journal</em>),
+            Michael R. N. Jansen (1993, <em>National Gallery of Art</em>), &amp; Jennifer Bates &amp; Jungwoo Choi
+            (2023, <em>Antiquity</em>).
           </p>
         </div>
       </div>

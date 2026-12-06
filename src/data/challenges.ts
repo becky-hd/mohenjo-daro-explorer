@@ -68,6 +68,98 @@ export const DRAINAGE_STEPS: DrainageStep[] = [
   },
 ];
 
+export interface FarmingScenario {
+  id: string;
+  region: string;
+  challenge: string;
+  options: Array<{
+    id: string;
+    label: string;
+    detail: string;
+    isBest: boolean;
+    outcome: string;
+  }>;
+  sourceCitation: string;
+}
+
+export const FARMING_SCENARIOS: FarmingScenario[] = [
+  {
+    id: 'farm-urban',
+    region: 'Urban Supply Belt (Harappa & Mohenjo-daro)',
+    challenge:
+      'Population is booming to 40,000+ citizens! The city needs a massive, reliable grain surplus fast during stable winter rains. Which strategy did Indus "cereal cities" rely on?',
+    options: [
+      {
+        id: 'opt-rabi',
+        label: 'High-Yield Rabi Winter Cereals (Wheat & Barley)',
+        detail: 'Focus heavily on large-grained winter wheat and barley for huge harvests.',
+        isBest: true,
+        outcome:
+          'Spot on! At Harappa (80% of 250,000 studied seeds) and Mohenjo-daro, large-grained rabi wheat and barley delivered the massive yields needed to sustain huge urban populations—though it carried risk if climate shifted!',
+      },
+      {
+        id: 'opt-zaid-only',
+        label: 'Only Dry-Summer Melons & Almonds (Zaid)',
+        detail: 'Grow only melons, gourds, and nuts for the entire city.',
+        isBest: false,
+        outcome:
+          'Tasty, but Zaid dry-summer crops couldn’t produce enough staple calories to feed 40,000 city residents! Try the high-yield winter cereals.',
+      },
+    ],
+    sourceCitation: 'Bates & Choi (2023), pp. 1492–1493, 1496',
+  },
+  {
+    id: 'farm-gujarat',
+    region: 'Hyper-Arid Gujarat (Rojdi, Khirsara & Kanmer)',
+    challenge:
+      'A harsh multi-year drought weakens rains and disrupts trade for imported winter barley. How did Gujarati Harappan farmers adapt to survive?',
+    options: [
+      {
+        id: 'opt-keep-barley',
+        label: 'Keep 90% Thirsty Barley Monoculture',
+        detail: 'Put all eggs in one basket and refuse to change crops.',
+        isBest: false,
+        outcome:
+          'Too risky! Khirsara’s early 90% barley monoculture wasn’t suited to arid Gujarat—keeping all eggs in one basket risks famine during drought.',
+      },
+      {
+        id: 'opt-millet-maslin',
+        label: 'Shift to Drought-Hardy Kharif Millets, Rice & Maslin Duo-Cropping',
+        detail: 'Plant pearl millet, sorghum, pulses, and mixed cereals together as backup.',
+        isBest: true,
+        outcome:
+          'Brilliant farmer agency! At Khirsara, Kanmer, and Rojdi, farmers broke up barley monocultures and embraced drought-hardy kharif millets, sorghum, pulses, and maslin—staying resilient through arid times!',
+      },
+    ],
+    sourceCitation: 'Bates & Choi (2023), pp. 1494–1496',
+  },
+  {
+    id: 'farm-northeast',
+    region: 'North-East Indus Villages (Masudpur VII)',
+    challenge:
+      'Your region gets BOTH summer and winter rains, but rainfall varies wildly from year to year. How do village farmers stay sustainable over centuries?',
+    options: [
+      {
+        id: 'opt-sequential',
+        label: 'Sequential Multi-Season Intercropping (Rabi + Kharif Mix)',
+        detail: 'Rotate winter wheat/barley/mustard with summer millets, rice, and strip-intercropped pulses.',
+        isBest: true,
+        outcome:
+          'Master Agronomist! North-eastern villages like Masudpur VII practiced flexible sequential cropping across both seasons—giving them long-term resilience even as giant cities like Rakhigarhi declined!',
+      },
+      {
+        id: 'opt-single',
+        label: 'Grow Only One Crop Every Other Year',
+        detail: 'Leave fields empty during the second rainfall season.',
+        isBest: false,
+        outcome:
+          'Leaving a whole rainy season unused misses a key backup harvest! North-east villages thrived by combining both summer and winter cropping.',
+      },
+    ],
+    sourceCitation: 'Bates & Choi (2023), pp. 1495–1497',
+  },
+];
+
 export const EVIDENCE_STATEMENTS: EvidenceStatement[] = [
   {
     id: 'ev-1',
@@ -116,5 +208,13 @@ export const EVIDENCE_STATEMENTS: EvidenceStatement[] = [
     explanation:
       'FALSE! The Indus script remains undeciphered today—making archaeology, architecture, GIS, and 3D modeling our primary keys to unlocking Mohenjo-daro’s story!',
     sourceCitation: 'Jansen (1993), p. 35; Green (2017), pp. 206, 211',
+  },
+  {
+    id: 'ev-7',
+    claim: 'Every region of the Indus civilization used the exact same single-crop farming strategy and collapsed identically when drought hit.',
+    isTrueForMohenjoDaro: false,
+    explanation:
+      'FALSE! While giant "cereal cities" relied heavily on rabi wheat and barley monocrops, farmers in Gujarat (Rojdi, Khirsara) and the North-East (Masudpur VII) practiced flexible multi-season polyculture, millets, and maslin—showing remarkable regional resilience!',
+    sourceCitation: 'Bates & Choi (2023), Antiquity 97(396), pp. 1492–1497',
   },
 ];

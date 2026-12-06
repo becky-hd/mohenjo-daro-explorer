@@ -6,7 +6,7 @@ import { NpcPortrait } from './NpcPortrait';
 interface FieldJournalModalProps {
   talkedNpcIds: string[];
   discoveredHotspotIds: string[];
-  completedMiniGames: ('weights' | 'drainage')[];
+  completedMiniGames: ('weights' | 'drainage' | 'farming')[];
   onClose: () => void;
 }
 
@@ -161,6 +161,9 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
                   <div className={completedMiniGames.includes('drainage') ? 'earned-badge' : 'locked-badge'}>
                     💧 Civic Water Engineer (Drainage Blueprint)
                   </div>
+                  <div className={completedMiniGames.includes('farming') ? 'earned-badge' : 'locked-badge'}>
+                    🌾 Master Indus Agronomist (Farming Strategy)
+                  </div>
                 </div>
               </div>
 
@@ -176,6 +179,10 @@ export const FieldJournalModal: React.FC<FieldJournalModalProps> = ({
                     <strong>Jansen, Michael R. N. (1993).</strong> “Mohenjo-daro: Type Site of the Earliest Urbanization
                     Process in South Asia.” <em>Studies in the History of Art</em>, Vol. 31, National Gallery of Art,
                     pp. 35–51.
+                  </li>
+                  <li>
+                    <strong>Bates, Jennifer &amp; Jungwoo Choi (2023).</strong> “Different strategies in Indus
+                    agriculture: the goals and outcomes of farming choices.” <em>Antiquity</em> 97(396), 1488–1500.
                   </li>
                 </ul>
               </div>

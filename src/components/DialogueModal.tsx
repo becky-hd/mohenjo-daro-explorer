@@ -6,7 +6,7 @@ interface DialogueModalProps {
   npc: NpcCharacter;
   askedChoiceIds: string[];
   onAskChoice: (choice: DialogueChoice) => void;
-  onStartMiniGame: (game: 'weights' | 'drainage') => void;
+  onStartMiniGame: (game: 'weights' | 'drainage' | 'farming') => void;
   onClose: () => void;
 }
 
@@ -18,7 +18,7 @@ interface ChatEntry {
   archaeologistNote?: string;
   sourceCitation?: string;
   unlocksConcept?: string;
-  triggersMiniGame?: 'weights' | 'drainage';
+  triggersMiniGame?: 'weights' | 'drainage' | 'farming';
   artifactPhoto?: ArtifactPhoto;
 }
 
@@ -157,7 +157,9 @@ export const DialogueModal: React.FC<DialogueModalProps> = ({
                   >
                     {entry.triggersMiniGame === 'weights'
                       ? '⚖️ Try the Indus Stone Weights Challenge!'
-                      : '💧 Try the Water & Drainage Blueprint Challenge!'}
+                      : entry.triggersMiniGame === 'drainage'
+                        ? '💧 Try the Water & Drainage Blueprint Challenge!'
+                        : '🌾 Try the Indus Farming & Climate Strategy Challenge!'}
                   </button>
                 )}
               </div>

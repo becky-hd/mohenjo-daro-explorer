@@ -288,6 +288,111 @@ function drawObstacle(ctx: CanvasRenderingContext2D, ob: RectObstacle, time: num
     return;
   }
 
+  if (ob.kind === 'crop-field') {
+    const isWheat = ob.roofTone === 'wheat';
+    // Earthen field berm
+    ctx.fillStyle = '#8F6A43';
+    drawRoundedRect(ctx, ob.x - 4, ob.y - 4, ob.w + 8, ob.h + 8, 8);
+    ctx.fill();
+
+    // Rich dark soil bed
+    ctx.fillStyle = '#6E4C2E';
+    ctx.fillRect(ob.x, ob.y, ob.w, ob.h);
+
+    // Animated swaying crop rows (golden wheat/barley OR polyculture green millet + pulses + cotton!)
+    const rowStep = 15;
+    for (let ry = ob.y + 8; ry < ob.y + ob.h - 6; ry += rowStep) {
+      const rowIdx = Math.floor((ry - ob.y) / rowStep);
+      const sway = Math.sin(time * 2.2 + rowIdx * 0.7) * 2.2;
+      if (isWheat) {
+        ctx.fillStyle = rowIdx % 2 === 0 ? '#D9A744' : '#C99335';
+      } else {
+        const palette = ['#4B8545', '#689C4E', '#C79B44', '#5A8E52'];
+        ctx.fillStyle = palette[rowIdx % palette.length];
+      }
+      ctx.fillRect(ob.x + 6 + sway, ry, ob.w - 12, 9);
+
+      // Tiny white cotton bolls / golden grain tufts
+      ctx.fillStyle = isWheat ? '#F5D882' : rowIdx % 3 === 0 ? '#FAF5EB' : '#96C96E';
+      for (let rx = ob.x + 16; rx < ob.x + ob.w - 16; rx += 22) {
+        ctx.beginPath();
+        ctx.arc(rx + sway, ry + 4.5, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    if (ob.label) {
+      const badgeW = Math.min(ob.w - 16, 240);
+      const badgeH = ob.sublabel ? 34 : 22;
+      const bx = ob.x + ob.w / 2 - badgeW / 2;
+      const by = ob.y + ob.h / 2 - badgeH / 2;
+      ctx.fillStyle = 'rgba(252, 246, 235, 0.92)';
+      drawRoundedRect(ctx, bx, by, badgeW, badgeH, 6);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(92, 58, 28, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#2B1B12';
+      ctx.font = '700 11px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ob.label, ob.x + ob.w / 2, by + 14);
+      if (ob.sublabel) {
+        ctx.fillStyle = '#5D3D24';
+        ctx.font = '600 9.5px system-ui, sans-serif';
+        ctx.fillText(ob.sublabel, ob.x + ob.w / 2, by + 27);
+      }
+    }
+    ctx.restore();
+    return;
+  }
+
+  if (ob.kind === 'threshing-floor') {
+    const cx = ob.x + ob.w / 2;
+    const cy = ob.y + ob.h / 2;
+    // Paved circular brick threshing terrace
+    ctx.fillStyle = '#C99B6B';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, ob.w / 2, ob.h / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8C5934';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Inner golden grain ring
+    ctx.fillStyle = '#E0B96B';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, ob.w * 0.34, ob.h * 0.32, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Woven harvest baskets around the edge
+    const baskets = [
+      { dx: -44, dy: -28, col: '#D6A348' },
+      { dx: 44, dy: -26, col: '#FAF5EB' },
+      { dx: -48, dy: 28, col: '#699B4E' },
+      { dx: 48, dy: 28, col: '#C86D3A' },
+    ];
+    for (const b of baskets) {
+      ctx.fillStyle = '#8A562C';
+      ctx.beginPath();
+      ctx.arc(cx + b.dx, cy + b.dy, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = b.col;
+      ctx.beginPath();
+      ctx.arc(cx + b.dx, cy + b.dy, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (ob.label) {
+      ctx.fillStyle = '#3B2316';
+      ctx.font = '700 11px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ob.label, cx, ob.y + 18);
+    }
+    ctx.restore();
+    return;
+  }
+
   if (ob.kind === 'granary-platform') {
     ctx.fillStyle = 'rgba(54, 34, 20, 0.22)';
     ctx.fillRect(ob.x + 6, ob.y + 8, ob.w, ob.h);
@@ -1199,6 +1304,10 @@ export const CityCanvas: React.FC<CityCanvasProps> = ({
       if (zoneId === 'crossroads') {
         ctx.fillRect(740, 0, 120, WORLD_HEIGHT);
         ctx.fillRect(390, 232, 145, 348);
+      } else if (zoneId === 'river-docks') {
+        ctx.fillRect(470, 232, 175, 348);
+      } else if (zoneId === 'indus-farmlands') {
+        ctx.fillRect(465, 0, 175, 290);
       } else if (zoneId === 'block1-workshop') {
         ctx.fillRect(395, 0, 155, WORLD_HEIGHT);
       } else if (zoneId === 'hr-neighborhood') {

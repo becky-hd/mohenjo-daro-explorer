@@ -12,10 +12,11 @@ interface CityMiniMapProps {
 const MINI_NODES: Array<{ id: ZoneId; cx: number; cy: number; short: string }> = [
   { id: 'great-bath', cx: 36, cy: 40, short: 'Bath' },
   { id: 'pillared-hall', cx: 36, cy: 82, short: 'Hall' },
-  { id: 'hr-neighborhood', cx: 94, cy: 66, short: 'HR' },
-  { id: 'crossroads', cx: 136, cy: 42, short: '6A/8A' },
+  { id: 'hr-neighborhood', cx: 94, cy: 64, short: 'HR' },
+  { id: 'crossroads', cx: 136, cy: 40, short: '6A/8A' },
   { id: 'block1-workshop', cx: 136, cy: 86, short: 'Kilns' },
-  { id: 'river-docks', cx: 180, cy: 62, short: 'Docks' },
+  { id: 'river-docks', cx: 180, cy: 44, short: 'Docks' },
+  { id: 'indus-farmlands', cx: 180, cy: 86, short: 'Farms' },
 ];
 
 export const CityMiniMap: React.FC<CityMiniMapProps> = ({
@@ -76,12 +77,13 @@ export const CityMiniMap: React.FC<CityMiniMapProps> = ({
         {/* Connecting paths */}
         <g stroke="#7A4E2D" strokeWidth="1.5" strokeDasharray="3 2.5" opacity="0.75">
           <line x1="36" y1="40" x2="36" y2="82" />
-          <line x1="36" y1="40" x2="94" y2="66" />
-          <line x1="36" y1="82" x2="136" y2="42" />
-          <line x1="94" y1="66" x2="136" y2="42" />
-          <line x1="94" y1="66" x2="136" y2="86" />
-          <line x1="136" y1="42" x2="136" y2="86" />
-          <line x1="136" y1="42" x2="180" y2="62" />
+          <line x1="36" y1="40" x2="94" y2="64" />
+          <line x1="36" y1="82" x2="136" y2="40" />
+          <line x1="94" y1="64" x2="136" y2="40" />
+          <line x1="94" y1="64" x2="136" y2="86" />
+          <line x1="136" y1="40" x2="136" y2="86" />
+          <line x1="136" y1="40" x2="180" y2="44" />
+          <line x1="180" y1="44" x2="180" y2="86" />
         </g>
 
         {/* District nodes */}

@@ -1,5 +1,6 @@
 export type ZoneId =
   | 'river-docks'
+  | 'indus-farmlands'
   | 'crossroads'
   | 'block1-workshop'
   | 'hr-neighborhood'
@@ -8,6 +9,7 @@ export type ZoneId =
 
 export type SocialClassTag =
   | 'Merchant & River Guild'
+  | 'Rural Farming Community'
   | 'Civic Scribe & Clerk'
   | 'Master Craft Artificer'
   | 'Working-Class Civic Builder'
@@ -37,11 +39,13 @@ export interface RectObstacle {
     | 'bench'
     | 'brick-pile'
     | 'market-stall'
-    | 'granary-platform';
+    | 'granary-platform'
+    | 'crop-field'
+    | 'threshing-floor';
   label?: string;
   sublabel?: string;
   height?: number;
-  roofTone?: 'terracotta' | 'ochre' | 'sandstone' | 'timber' | 'citadel';
+  roofTone?: 'terracotta' | 'ochre' | 'sandstone' | 'timber' | 'citadel' | 'wheat' | 'millet';
   walkable?: boolean;
 }
 
@@ -71,8 +75,8 @@ export interface Hotspot {
   y: number;
   title: string;
   shortLabel: string;
-  icon: 'seal' | 'well' | 'drain' | 'kiln' | 'bench' | 'boat' | 'bund' | 'weights' | 'bath' | 'bricks' | 'sign' | 'pillar' | 'mystery' | 'wall';
-  category: 'Architecture' | 'Water & Hygiene' | 'Trade & Script' | 'Social Life';
+  icon: 'seal' | 'well' | 'drain' | 'kiln' | 'bench' | 'boat' | 'bund' | 'weights' | 'bath' | 'bricks' | 'sign' | 'pillar' | 'mystery' | 'wall' | 'wheat' | 'millet';
+  category: 'Architecture' | 'Water & Hygiene' | 'Trade & Script' | 'Social Life' | 'Agriculture & Climate';
   summary: string;
   modernComparison: string;
   gallery?: ArtifactPhoto[];
@@ -91,7 +95,7 @@ export interface DialogueChoice {
   archaeologistNote: string;
   sourceCitation: string;
   unlocksConcept?: string;
-  triggersMiniGame?: 'weights' | 'drainage';
+  triggersMiniGame?: 'weights' | 'drainage' | 'farming';
   artifactPhoto?: ArtifactPhoto;
 }
 
@@ -168,7 +172,7 @@ export interface GameProgress {
   talkedNpcIds: string[];
   askedChoiceIds: string[];
   discoveredHotspotIds: string[];
-  completedMiniGames: ('weights' | 'drainage')[];
+  completedMiniGames: ('weights' | 'drainage' | 'farming')[];
   solvedEvidenceIds: string[];
   evidenceScore: number;
 }

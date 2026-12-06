@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import {
   DRAINAGE_STEPS,
+  FARMING_SCENARIOS,
   INDUS_WEIGHT_DENOMINATIONS,
   WEIGHT_ORDERS,
 } from '../data/challenges';
 
 interface MiniGameModalProps {
-  game: 'weights' | 'drainage';
+  game: 'weights' | 'drainage' | 'farming';
   alreadyCompleted: boolean;
-  onComplete: (game: 'weights' | 'drainage') => void;
+  onComplete: (game: 'weights' | 'drainage' | 'farming') => void;
   onClose: () => void;
 }
 
@@ -30,6 +31,11 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
   const [chosenOrder, setChosenOrder] = useState<string[]>([]);
   const [drainFeedback, setDrainFeedback] = useState<string>('');
   const [drainWon, setDrainWon] = useState(alreadyCompleted && game === 'drainage');
+
+  // Farming strategy mini-game state
+  const [farmIndex, setFarmIndex] = useState(0);
+  const [farmOutcome, setFarmOutcome] = useState<{ ok: boolean; text: string } | null>(null);
+  const [farmWon, setFarmWon] = useState(alreadyCompleted && game === 'farming');
 
   if (game === 'weights') {
     const currentOrder = WEIGHT_ORDERS[orderIndex];
@@ -181,6 +187,115 @@ export const MiniGameModal: React.FC<MiniGameModalProps> = ({
                     Verify Balance
                   </button>
                 </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (game === 'farming') {
+    const scenario = FARMING_SCENARIOS[farmIndex];
+
+    const handleChooseFarmOption = (opt: (typeof scenario.options)[number]) => {
+      setFarmOutcome({ ok: opt.isBest, text: opt.outcome });
+      if (opt.isBest) {
+        if (farmIndex < FARMING_SCENARIOS.length - 1) {
+          setTimeout(() => {
+            setFarmIndex((i) => i + 1);
+            setFarmOutcome(null);
+          }, 1600);
+        } else {
+          setFarmWon(true);
+          onComplete('farming');
+        }
+      }
+    };
+
+    return (
+      <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="farm-game-title">
+        <div className="modal-card minigame-modal">
+          <div className="modal-header">
+            <div>
+              <span className="category-pill">Indus Archaeobotany &amp; Climate Resilience</span>
+              <h2 id="farm-game-title" className="modal-title">
+                🌾 Indus Farming Strategy Challenge
+              </h2>
+            </div>
+            <button type="button" className="icon-close-btn" onClick={onClose} aria-label="Close challenge">
+              ✕
+            </button>
+          </div>
+
+          <div className="minigame-body">
+            <div className="minigame-photo-strip">
+              <figure className="gallery-figure">
+                <img
+                  src="/images/indus-farmlands-scene.jpg"
+                  alt="Terraced wheat, barley, millet, and cotton fields south of Mohenjo-daro"
+                  className="gallery-img gallery-img-compact"
+                />
+                <figcaption className="gallery-caption">
+                  Balancing urban cereal harvests with diverse multi-season crops
+                </figcaption>
+              </figure>
+              <figure className="gallery-figure">
+                <img
+                  src="/images/indus-crops-baskets.jpg"
+                  alt="Ancient Indus crops including wheat, barley, millets, rice, chickpeas, cotton, dates, and melons"
+                  className="gallery-img gallery-img-compact"
+                />
+                <figcaption className="gallery-caption">
+                  Three-season Indus crops: Rabi, Kharif &amp; Zaid (Bates &amp; Choi 2023)
+                </figcaption>
+              </figure>
+            </div>
+
+            {farmWon ? (
+              <div className="victory-banner">
+                <h3>🌾 Master Indus Agronomist Badge Unlocked!</h3>
+                <p>
+                  You mastered the real farming decisions studied by archaeobotanists: big cities needed high-yield
+                  winter wheat &amp; barley, while diverse village polyculture, millets, and <em>maslin</em> delivered
+                  long-term resilience during climate change!
+                </p>
+                <p className="source-cite">Source: Bates &amp; Choi (2023), Antiquity 97(396), pp. 1492–1497</p>
+              </div>
+            ) : (
+              <>
+                <div className="order-card">
+                  <div>
+                    <span className="order-step">
+                      Region {farmIndex + 1} of {FARMING_SCENARIOS.length} · {scenario.region}
+                    </span>
+                    <div className="order-item">{scenario.challenge}</div>
+                  </div>
+                </div>
+
+                <div className="drain-step-list">
+                  {scenario.options.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className="drain-step-btn"
+                      onClick={() => handleChooseFarmOption(opt)}
+                    >
+                      <span className="drain-order-badge">🌾</span>
+                      <div className="drain-step-text">
+                        <strong>{opt.label}</strong>
+                        <span>{opt.detail}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {farmOutcome && (
+                  <div className={farmOutcome.ok ? 'victory-banner' : 'minigame-feedback'}>
+                    {farmOutcome.text}
+                    <div className="source-cite">Source: {scenario.sourceCitation}</div>
+                  </div>
+                )}
               </>
             )}
           </div>
