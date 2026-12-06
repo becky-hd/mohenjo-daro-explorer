@@ -30,9 +30,45 @@ type ActiveModal =
   | { type: 'report' }
   | { type: 'confirm-reset' };
 
+const INTRO_MYSTERIES = [
+  {
+    id: 'mystery-kings',
+    tag: 'MYSTERY #1 · NO ROYAL PALACE',
+    headline: '40,000 Citizens — Zero Deified Kings?',
+    caption: 'While Egypt built pyramids for pharaohs, Mohenjo-daro built the Great Bath, 700 wells, and shared public halls.',
+    src: '/images/citadel-great-bath.jpg',
+    alt: 'Mohenjo-daro Great Bath atop the Western Citadel overlooking the Lower City and Indus River',
+  },
+  {
+    id: 'mystery-script',
+    tag: 'MYSTERY #2 · UNBROKEN CODE',
+    headline: 'A 4,200-Year-Old Secret Script',
+    caption: 'Carved steatite seals and street signboards linked a million square kilometers — and no scholar has cracked the code yet.',
+    src: '/images/indus-elephant-seal.jpg',
+    alt: 'Carved ancient steatite elephant stamp seal with undeciphered Indus Valley script symbols',
+  },
+  {
+    id: 'mystery-plumbing',
+    tag: 'MYSTERY #3 · BRONZE AGE PLUMBING',
+    headline: 'Covered Sewers for Every Home',
+    caption: 'Even the smallest working-class houses had sloped brick bathing platforms draining straight into covered street sewers.',
+    src: '/images/hr-courtyard-drains.jpg',
+    alt: 'Area HR residential lane with grand and modest homes sharing a brick well and covered street drain',
+  },
+  {
+    id: 'mystery-trade',
+    tag: 'MYSTERY #4 · RIVER & HARVESTS',
+    headline: 'Boats, Chert Weights & Three-Season Farms',
+    caption: 'Lifted 10 meters above floods on mud-brick platforms, riverboats and resilient farms sustained a thriving metropolis.',
+    src: '/images/indus-river-docks.jpg',
+    alt: 'High-prowed wooden Harappan sailboats moored along the Indus River docks below Mohenjo-daro',
+  },
+] as const;
+
 export const App: React.FC = () => {
   const existingSave = useMemo(() => loadProgress(), []);
-  const [hasStarted, setHasStarted] = useState<boolean>(existingSave !== null);
+  const [hasStarted, setHasStarted] = useState<boolean>(false);
+  const [introSlide, setIntroSlide] = useState<number>(0);
   const [progress, setProgress] = useState<GameProgress>(() => existingSave ?? createInitialProgress());
 
   const [spawnPos, setSpawnPos] = useState<{ x: number; y: number }>(() => {
@@ -195,46 +231,115 @@ export const App: React.FC = () => {
     setActiveModal({ type: 'none' });
   };
 
+  const handleResumeJourney = () => {
+    setHasStarted(true);
+    playTone('zone', soundEnabled);
+  };
+
   // Intro Screen
   if (!hasStarted) {
+    const activeMystery = INTRO_MYSTERIES[introSlide];
+    const hasSavedProgress =
+      progress.talkedNpcIds.length > 0 ||
+      progress.discoveredHotspotIds.length > 0 ||
+      progress.visitedZones.length > 1;
+
     return (
       <div className="intro-screen">
-        <div className="intro-card">
-          <div className="intro-eyebrow">TIME-TRAVEL ARCHAEOLOGY ADVENTURE · GRADES 6–8</div>
-          <h1 className="intro-title">Chrono-Footsteps: Mohenjo-daro</h1>
-          <p className="intro-subtitle">Indus Valley Civilization · c. 2200 BCE · Sindh, South Asia</p>
+        <div className="intro-shell">
+          {/* Left Column: Cinematic Mystery Preview */}
+          <div className="intro-visual-col">
+            <div className="intro-hero-frame">
+              <img
+                src={activeMystery.src}
+                alt={activeMystery.alt}
+                className="intro-hero-img"
+              />
+              <div className="intro-hero-scrim" />
+              <div className="intro-signal-badge">● CHRONO-LENS FEED · c. 2200 BCE</div>
+              <div className="intro-hero-overlay">
+                <span className="intro-mystery-tag">{activeMystery.tag}</span>
+                <h2 className="intro-mystery-headline">{activeMystery.headline}</h2>
+                <p className="intro-mystery-caption">{activeMystery.caption}</p>
+              </div>
+            </div>
 
-          <div className="intro-story">
-            <p>
-              Strap on your sneakers and power up your <strong>Chrono-Tablet</strong>! You’ve stepped back{' '}
-              <strong>4,200 years</strong> into Mohenjo-daro at its peak—a thriving bronze-age metropolis of{' '}
-              <strong>40,000 people</strong> beside the mighty Indus River.
+            <div className="intro-thumb-strip" role="tablist" aria-label="Preview mysteries of Mohenjo-daro">
+              {INTRO_MYSTERIES.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === introSlide}
+                  className={idx === introSlide ? 'intro-thumb-btn intro-thumb-active' : 'intro-thumb-btn'}
+                  onClick={() => setIntroSlide(idx)}
+                >
+                  <img src={item.src} alt={item.alt} className="intro-thumb-img" />
+                  <span className="intro-thumb-label">#{idx + 1}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column: Mission Briefing & Portal Launch */}
+          <div className="intro-card">
+            <div className="intro-eyebrow">TIME-TRAVEL ARCHAEOLOGY MISSION · GRADES 6–8</div>
+            <h1 className="intro-title">Chrono-Footsteps: Mohenjo-daro</h1>
+            <p className="intro-subtitle">
+              A City of 40,000 People. Zero Kings. One Unsolved Script.
             </p>
-            <p>
-              Walk the straight baked-brick streets, climb the 12-meter Western Citadel, and chat with citizens of{' '}
-              <strong>every social class</strong>—from riverboat captains and working-class brick masons to master kiln
-              artificers, wealthy courtyard elders, public scribes, and civic coordinators.
+
+            <div className="intro-story">
+              <p>
+                Power up your <strong>Chrono-Tablet</strong> and step back <strong>4,200 years</strong> into the largest
+                metropolis of the Indus Valley Civilization at its peak.
+              </p>
+              <p>
+                Walk straight baked-brick streets, climb the 12-meter Western Citadel, and interview citizens of{' '}
+                <strong>every social class</strong>—from riverboat captains, farmers, and working-class masons to master
+                kiln artificers, wealthy courtyard elders, public scribes, and civic coordinators.
+              </p>
+            </div>
+
+            <div className="intro-highlights">
+              <div className="highlight-pill">🚶 7 Historic Districts</div>
+              <div className="highlight-pill">💬 8 Social Classes</div>
+              <div className="highlight-pill">🔎 16 Real Artifacts</div>
+              <div className="highlight-pill">🌾 3 Hands-On Labs</div>
+            </div>
+
+            {hasSavedProgress ? (
+              <div className="intro-resume-box">
+                <div>
+                  <div className="resume-label">Active Expedition Ready</div>
+                  <div className="resume-meta">
+                    {progress.talkedNpcIds.length}/{NPCS.length} Citizens ·{' '}
+                    {progress.discoveredHotspotIds.length}/{HOTSPOTS.length} Clues
+                  </div>
+                </div>
+                <div className="intro-action-pair">
+                  <button type="button" className="btn-primary btn-launch" onClick={handleResumeJourney}>
+                    Resume Expedition →
+                  </button>
+                  <button type="button" className="btn-secondary" onClick={handleStartJourney}>
+                    Start Fresh
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="intro-launch-wrap">
+                <button type="button" className="btn-primary btn-launch" onClick={handleStartJourney}>
+                  Step Through the Chrono-Portal →
+                </button>
+              </div>
+            )}
+
+            <p className="intro-sources">
+              Grounded in research by Adam S. Green (2017, <em>Cambridge Archaeological Journal</em>), Michael R. N.
+              Jansen (1993, <em>National Gallery of Art</em>), &amp; Jennifer Bates &amp; Jungwoo Choi (2023,{' '}
+              <em>Antiquity</em>).
             </p>
           </div>
-
-          <div className="intro-highlights">
-            <div className="highlight-pill">🚶 Walk 7 Historic Districts</div>
-            <div className="highlight-pill">💬 Interview 8 Social Classes</div>
-            <div className="highlight-pill">🔎 Uncover 16 Real Clues</div>
-            <div className="highlight-pill">🌾 3 Hands-On Indus Labs</div>
-          </div>
-
-          <div className="intro-launch-wrap">
-            <button type="button" className="btn-primary btn-launch" onClick={handleStartJourney}>
-              Enter Mohenjo-daro →
-            </button>
-          </div>
-
-          <p className="intro-sources">
-            Grounded in archaeological research by Adam S. Green (2017, <em>Cambridge Archaeological Journal</em>),
-            Michael R. N. Jansen (1993, <em>National Gallery of Art</em>), &amp; Jennifer Bates &amp; Jungwoo Choi
-            (2023, <em>Antiquity</em>).
-          </p>
         </div>
       </div>
     );
@@ -297,6 +402,15 @@ export const App: React.FC = () => {
               onClick={() => setActiveModal({ type: 'report' })}
             >
               🏆 Evidence Report
+            </button>
+            <button
+              type="button"
+              className="hud-btn hud-btn-icon"
+              onClick={() => setHasStarted(false)}
+              aria-label="Return to Title Screen"
+              title="Title Screen"
+            >
+              🏠
             </button>
             <button
               type="button"
